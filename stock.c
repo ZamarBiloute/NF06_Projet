@@ -7,6 +7,7 @@
 
 
 Produit * stock = NULL;
+unsigned int nb_produits = 0;
 
 /*
     
@@ -56,9 +57,13 @@ bool Charger_Stock(void){
                 succes = false;
             }
             else{
+                
+                nb_produits = cptligne;
                 rewind(fichier);
                 cptligne = 0;
-                while((feof(fichier)==0)&&(succes==true)){
+                
+                while( (feof(fichier)==0) && (succes==true) ){
+
                     if (fscanf(fichier,"%256[^;];%256[^;];%f;%d", stock[cptligne].Categorie, stock[cptligne].Nom, &stock[cptligne].Prix, &stock[cptligne].Quantite)== 4){
                         cptligne++;
                     }
@@ -81,4 +86,48 @@ bool Charger_Stock(void){
     return succes;
 } 
 
-/**/
+/*
+    
+ * Fonction : Sauvegarder_Stock
+ * ------------------------
+ * Sauvegarder les produits dans le fichier de stock et retourne une valeur booléene.
+ * Ouvrir le fichier en mode écriture et écrire les informations sur chaque produit depuis le tableau dynamique de structures Produit.
+ *
+ * Paramètre : Aucun paramètre.
+ * 
+ * Retourne :
+ *   - Vrai si la sauvegarde du stock a réussi.
+ *   - Faux si une erreur se produit lors de l'ouverture du fichier.
+ *
+*/
+
+bool Sauvegarder_Stock(void){
+    /* Variable locales */
+    FILE *fichier = NULL;
+    bool succes = true;
+    unsigned int cptligne = 0;
+
+    /* Point d'entrée */
+    fichier = fopen(FICHIER_STOCK, "w");
+    if (fichier == NULL){
+        printf("Erreur lors de l'ouverture du fichier. ");
+        succes = false;
+    }
+    else{
+        while((succes==true) && (cptligne < nb_produits)){
+
+            if (fprintf(fichier,"%s;%s;%.2f;%d", stock[cptligne].Categorie, stock[cptligne].Nom, stock[cptligne].Prix, stock[cptligne].Quantite) < 0){
+                printf("Erreur lors de l'écriture du produit %s. ", stock[cptligne].Nom);
+                fclose(fichier);
+                succes = false;
+            }
+            else{
+                cptligne++;
+            }
+        }
+    }
+
+    /* Point de sortie */
+    fclose(fichier);
+    return succes;
+}

@@ -42,6 +42,9 @@ int main() {
                 printf("\nPas fini mais voici le mode administrateur. \n");
                 break;
             case '3':
+            if(Sauvegarder_Stock() == false){
+                fprintf(stderr, "Erreur lors de la sauvegarde du stock.\n");
+            }
                 printf("\nFin de la simulation. \n");
                 continuer = false;
                 break;
