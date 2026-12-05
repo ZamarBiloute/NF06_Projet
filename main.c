@@ -3,7 +3,9 @@
 #include <windows.h>
 #include <stdlib.h>
 #include <stdbool.h>
-// #include "stock.h"
+#include "stock.h"
+#include "menu.h"
+#include "const.h"
 
 int main() {
     
@@ -18,14 +20,19 @@ int main() {
                 (unsigned long)GetLastError());
         return 0;
     }
+    /*Charger le stock*/
+    if (Charger_Stock() == false) {
+        fprintf(stderr, "Erreur lors du chargement du stock.\n");
+        continuer = false;
+    }
     // Affichage du menu principal
     while(continuer){
-        system("cls");
-        printf("========= Bienvenue dans la simulation du e-commerce ==========\n");
-        printf("1. Mode Client \n");
-        printf("2. Mode Administrateur \n");
-        printf("3. Quitter \n\n");
-        printf("Appuyer sur le chiffre correspondant au mode souhaité : ");
+        // system("cls");
+        printf(MENU_ACCUEIL_0);
+        printf(MENU_ACCUEIL_1);
+        printf(MENU_ACCUEIL_2);
+        printf(MENU_ACCUEIL_3);
+        printf(MENU_ACCUEIL_4);
         choix = getch();
         switch(choix){
             case '1':

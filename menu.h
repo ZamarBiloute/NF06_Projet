@@ -1,0 +1,5 @@
+#define MENU_ACCUEIL_0 "========= Bienvenue dans la simulation du e-commerce ==========\n"
+#define MENU_ACCUEIL_1 "1. Mode Client \n"
+#define MENU_ACCUEIL_2 "2. Mode Administrateur \n"
+#define MENU_ACCUEIL_3 "3. Quitter \n"
+#define MENU_ACCUEIL_4 "Appuyer sur le chiffre correspondant au mode souhaité : "

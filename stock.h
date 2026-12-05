@@ -1,6 +1,6 @@
 #ifndef STOCK_H
 #define STOCK_H
 
-Produit * setup();
+bool Charger_Stock(void);
 
 #endif
