@@ -27,15 +27,8 @@ bool Charger_Stock(void){
     /* Variable locales */
     FILE *fichier = NULL;
     bool succes = true;
-    char temp[Max_taille];
+    char temp[MAX_TAILLE];
     unsigned int cptligne = 0;
-    // int capa = 3;
-    // int nbprod = 0;
-    // char category[Max_taille];
-    // char name[Max_taille];
-    // float price;
-    // int quantity;
-    // Produit *temp = NULL;
 
     /* Point d'entrée */
     fichier = fopen(FICHIER_STOCK, "r");
@@ -45,7 +38,7 @@ bool Charger_Stock(void){
     }
     else{
         while(feof(fichier)==0){
-            if (fgets(temp, Max_taille, fichier) != NULL){
+            if (fgets(temp, MAX_TAILLE, fichier) != NULL){
                 cptligne++;
             }
         }
@@ -66,7 +59,7 @@ bool Charger_Stock(void){
                 rewind(fichier);
                 cptligne = 0;
                 while((feof(fichier)==0)&&(succes==true)){
-                    if (fscanf(fichier, "%s %s %f %d", stock[cptligne].Category, stock[cptligne].Name, &stock[cptligne].Price, &stock[cptligne].Quantity)== 4){
+                    if (fscanf(fichier,"%256[^;];%256[^;];%f;%d", stock[cptligne].Categorie, stock[cptligne].Nom, &stock[cptligne].Prix, &stock[cptligne].Quantite)== 4){
                         cptligne++;
                     }
                     else{
@@ -78,26 +71,14 @@ bool Charger_Stock(void){
             }
         }
     }
-    // while(fscanf(file, "%s %s %f %d", category, name, &price, &quantity)== 4){
-    //     if (nbprod >= capa){
-    //         capa*=2;
-    //         temp = realloc(stock, capa*sizeof(Produit));
-    //         if(temp == NULL){
-    //             printf("Erreur d'allocation. ");
-    //             free(stock);
-    //             fclose(file);
-    //             return NULL;
-    //         }
-    //         stock = temp;
+    // if (succes==true){
+    //     for (unsigned int i = 0; i < cptligne; i++){
+    //         printf("Produit %d : %s, %s, %.2f, %d\n", i+1, stock[i].Categorie, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
     //     }
-    //     strcpy(stock[nbprod].Category, category);
-    //     strcpy(stock[nbprod].Name, name);
-    //     stock[nbprod].Price = price;
-    //     stock[nbprod].Quantity = quantity;
-    //     nbprod++;
     // }
-
     // /* Point de sortie */
     fclose(fichier);
     return succes;
 } 
+
+/**/
