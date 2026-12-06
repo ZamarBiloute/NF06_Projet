@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 #include "stock.h"
 #include "const.h"
 #include "data.h"
@@ -8,6 +9,7 @@
 
 Produit * stock = NULL;
 unsigned int nb_produits = 0;
+unsigned int nb_categories = 0;
 
 /*
     
@@ -64,7 +66,7 @@ bool Charger_Stock(void){
                 
                 while( (feof(fichier)==0) && (succes==true) ){
 
-                    if (fscanf(fichier,"%256[^;];%256[^;];%f;%d", stock[cptligne].Categorie, stock[cptligne].Nom, &stock[cptligne].Prix, &stock[cptligne].Quantite)== 4){
+                    if (fscanf(fichier,"%256[^;];%256[^;];%f;%d%*[\r\n]", stock[cptligne].Categorie, stock[cptligne].Nom, &stock[cptligne].Prix, &stock[cptligne].Quantite)== 4){
                         cptligne++;
                     }
                     else{
@@ -131,3 +133,77 @@ bool Sauvegarder_Stock(void){
     fclose(fichier);
     return succes;
 }
+
+
+/*
+ * Fonction : Afficher_Categories
+ * ------------------------
+ * Afficher les catégories de produits disponibles dans le stock.
+ *
+ * Paramètre : Aucun paramètre.
+ * 
+ * Retourne :
+ *   - Vrai si la liste des catégories a réussi.
+ *   - Faux si une erreur se produit.
+ */
+
+bool Afficher_Categories(void){
+    /* Variable locales */
+    unsigned int CptCategorie = 0;
+    bool DejaAjouter = false;
+    bool succes = true;
+    unsigned int *Liste_Categorie = NULL;
+    unsigned int i, j;
+
+    /* Point d'entrée */
+
+    // Comptage du nombre de catégories distinctes
+    for(i = 0 ; i< nb_produits ; i++){
+        DejaAjouter = false;
+        for(j=0 ; j<i ; j++){
+            if(strcmp(stock[i].Categorie, stock[j].Categorie) == 0){
+                DejaAjouter = true;
+                break;
+            }
+        }
+        if(DejaAjouter == false){
+            CptCategorie++;
+        }
+    }
+    printf("Nombre de catégories distinctes : %d\n", CptCategorie);
+
+    //Allocation de mémoire pour la liste des catégories
+    Liste_Categorie = (unsigned int*)malloc(CptCategorie * sizeof(unsigned int));
+    if(Liste_Categorie == NULL){
+        printf("Erreur lors de l'allocation de mémoire pour la liste des catégories.\n");
+        succes = false;
+    }
+    else{
+        CptCategorie = 0;
+        //Remplissage de la liste des indices de catégories distinctes
+        for(i=0 ; i<nb_produits ; i++){
+            DejaAjouter = false;
+            for(j=0 ; j<i ; j++){
+                if(strcmp(stock[i].Categorie, stock[j].Categorie) == 0){
+                    DejaAjouter = true;
+                    break;
+                }
+            }
+            if(DejaAjouter == false){
+                Liste_Categorie[CptCategorie] = i;
+                CptCategorie++;
+            }
+        }
+    }
+
+    //Affichage des catégories distinctes si la liste a été correctement remplie
+    if(succes == true){
+        printf("Catégories disponibles :\n");
+        for(i=0 ; i<CptCategorie ; i++){
+            printf("%d. %s\n", i+1, stock[Liste_Categorie[i]].Categorie);
+        }
+    }
+    /* Point de sortie */
+    return succes;
+}
+

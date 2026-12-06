@@ -36,7 +36,10 @@ int main() {
         choix = getch();
         switch(choix){
             case '1':
-                printf("\nPas fini mais voici le mode client. \n");
+                // printf("\nPas fini mais voici le mode client. \n");
+                if(Afficher_Categories() == false){
+                    fprintf(stderr, "Erreur lors de l'affichage des catégories.\n");
+                }
                 break;
             case '2':
                 printf("\nPas fini mais voici le mode administrateur. \n");
