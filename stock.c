@@ -118,7 +118,7 @@ bool Sauvegarder_Stock(void){
     else{
         while((succes==true) && (cptligne < nb_produits)){
 
-            if (fprintf(fichier,"%s;%s;%.2f;%d", stock[cptligne].Categorie, stock[cptligne].Nom, stock[cptligne].Prix, stock[cptligne].Quantite) < 0){
+            if (fprintf(fichier,"%s;%s;%.2f;%d\n", stock[cptligne].Categorie, stock[cptligne].Nom, stock[cptligne].Prix, stock[cptligne].Quantite) < 0){
                 printf("Erreur lors de l'écriture du produit %s. ", stock[cptligne].Nom);
                 fclose(fichier);
                 succes = false;
