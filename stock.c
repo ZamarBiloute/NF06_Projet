@@ -199,11 +199,32 @@ bool Afficher_Categories(void){
     //Affichage des catégories distinctes si la liste a été correctement remplie
     if(succes == true){
         printf("Catégories disponibles :\n");
+        printf("[Cpt]\t[Indice dans le stock]\t[Nom catégorie]\n");
         for(i=0 ; i<CptCategorie ; i++){
-            printf("%d. %s\n", i+1, stock[Liste_Categorie[i]].Categorie);
+            printf("%d\t%d\t%s\n", i+1, Liste_Categorie[i],stock[Liste_Categorie[i]].Categorie);
         }
     }
     /* Point de sortie */
     return succes;
 }
 
+/*
+ * Fonction : Afficher_Produits_Categorie
+ * ------------------------
+ * Afficher les produits d'une catégorie disponibles dans le stock.
+ *
+ * Paramètre : Indice de la catégorie dans le stock.
+ * Exemple: pour la catégorie Jouets, cette indice vaut 21 alors quand dans l'affichage elle est à la 17ème position
+ * 
+ * Retourne :
+ *   - Vrai si la liste des produits de la catégories sont bien affichés.
+ *   - Faux si une erreur se produit.
+ */
+bool Afficher_Produits_Categorie(unsigned int indice_categorie_dans_stock){
+    /* Variable locales */
+
+    /* Point d'entrée */
+
+    /* Point de sortie */
+
+}
