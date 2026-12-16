@@ -12,6 +12,7 @@ int main() {
     /* Variable locales */
     unsigned char choix = 0;
     bool continuer = true;
+    unsigned int choice;
 
     /* Point d'entrée */
     // Permet de définir l'encodage de la console en UTF-8 pour afficher correctement les caractères spéciaux telle que les accents.
@@ -40,6 +41,11 @@ int main() {
                 if(Afficher_Categories() == false){
                     fprintf(stderr, "Erreur lors de l'affichage des catégories.\n");
                 }
+                printf("entrer le numéro de la catégorie en question : ");
+                scanf("%u", &choice);
+                if(Afficher_Produits_Categorie(choice) == false){
+                    fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
+                };
                 break;
             case '2':
                 printf("\nPas fini mais voici le mode administrateur. \n");
