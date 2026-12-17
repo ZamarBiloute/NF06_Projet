@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include "data.h"
 typedef struct {
 char nom[50];
 char categorie[30];
