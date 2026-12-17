@@ -168,7 +168,8 @@ void listcaracteristique(Produit* stock,int t){
 
 void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
     char decision;
-    while(1){
+    bool continuer=true;
+    while(continuer){
 
         printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : revenir au menu d'acceuil\n7 : fermer le programme\n");
         printf("taper le chiffre associee a l'action que vous souhaitez realiser    ");
@@ -176,27 +177,24 @@ void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
         while(getchar()!='\n');
         if (decision=='1'){
             listecategories(stock,t);
-            continue;
         }
         else if (decision=='2'){
             listeproduit(stock,t);
-            continue;
         }
         else if (decision=='3'){
             listcaracteristique(stock,t);
-            continue;
         }
         else if (decision=='4'){
             afficherpanier(tp,panier);
-            continue;
         }
         else if (decision=='5'){
             ajouteraupanier(stock,t,&tp,&panier);
-            continue;
         }
         else if (decision=='6'){
-            break;
+            continuer=false;
         }
-        printf("\naction non proposee\n\n");
+        else {
+            printf("\naction non proposee\n\n");
+        }
     }
 }
