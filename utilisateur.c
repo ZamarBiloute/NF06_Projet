@@ -1,14 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdbool.h>
 #include "data.h"
-typedef struct {
-char nom[50];
-char categorie[30];
-float prix;
-int stock;
-} Produit;
+
 void listecategories(Produit* stock,int t);
 void listeproduit(Produit* stock,int t);
 void listcaracteristique(Produit* stock,int t);
@@ -31,13 +22,13 @@ void listecategories(Produit* stock,int t){
     for(int i=0;i<t;i++){   //parcour la liste
         bool present=0;
         for(int j=0;j<i;j++){   //regarde si la catégorie n'a pas déjà été dite
-            if (strncmp((stock+i)->categorie,(stock+j)->categorie,30)==0){  //regarde si les catégories sont identiques
+            if (strncmp((stock+i)->Categorie,(stock+j)->Categorie,30)==0){  //regarde si les catégories sont identiques
                 present=1;
                 break;
             }
         }
         if (present==0){
-            printf("categorie numero %d : %s\n",numero,(stock+i)->categorie);
+            printf("categorie numero %d : %s\n",numero,(stock+i)->Categorie);
             numero++;
         }
     }
@@ -53,8 +44,8 @@ void listeproduit(Produit* stock,int t){
         categorie[strcspn(categorie, "\n")] = '\0';
         printf("\n\n");
         for(int i=0;i<t;i++){
-            if (strncmp((stock+i)->categorie,categorie,50)==0){
-                printf("%s\n",(stock+i)->nom);
+            if (strncmp((stock+i)->Categorie,categorie,50)==0){
+                printf("%s\n",(stock+i)->Nom);
                 dedans=1;
             }
         }
@@ -85,16 +76,16 @@ void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
     printf("entrer l'article que vous souhaitez ajouter au panier   ");
     fgets(produit,50,stdin);
     produit[strcspn(produit,"\n")]='\0';
-    printf("En combien d'exemplaire le voulez vous?   ");
+    printf("En combien d'exemplaire le voulez vous?   ");//voire probleme ici ca fonctionne pas
     scanf("%d",&quantite);
     for(int i=0;i<t;i++){
-        if (strncmp((stock+i)->nom,produit,50)==0){
-            if (quantite>stock[i].stock){
+        if (strncmp((stock+i)->Nom,produit,50)==0){
+            if (quantite>stock[i].Quantite){
                 int decision;
-                printf("la quantite maximal qu'il est possible d'ajouter est de %d. Souhaiter-vous ajouter cette quantitee maximal (taper 1) ou abandoner l'ajout ( taper 2)",stock[i].stock);
+                printf("la quantite maximal qu'il est possible d'ajouter est de %d. Souhaiter-vous ajouter cette quantitee maximal (taper 1) ou abandoner l'ajout ( taper 2)",stock[i].Quantite);
                 scanf("%d",&decision);
                 if (decision==1){
-                    quantite=stock[i].stock;
+                    quantite=stock[i].Quantite;
                 }
                 else{
                     printf("ajout abandonne\n");
@@ -108,7 +99,7 @@ void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
     }
     bool dedans=0;
     for(int i=0;i<*tp;i++){
-        if (strncmp((*panier+i)->nom,produit,50)==0){
+        if (strncmp((*panier+i)->Nom,produit,50)==0){
             indicep=i;
             dedans=1;
             break;
@@ -120,19 +111,19 @@ void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
             *panier = temp;
             *tp=*tp+1;
             indicep=*tp-1;
-            strcpy((*panier)[indicep].nom, stock[indices].nom);
-            strcpy((*panier)[indicep].categorie, stock[indices].categorie);
-            (*panier)[indicep].prix = 0;
-            (*panier)[indicep].stock = 0;
+            strcpy((*panier)[indicep].Nom, stock[indices].Nom);
+            strcpy((*panier)[indicep].Categorie, stock[indices].Categorie);
+            (*panier)[indicep].Prix = 0;
+            (*panier)[indicep].Quantite = 0;
         }
         else{
             printf("impossible d'ajouter l'article\n");
             return;
         }
     }
-    (*panier)[indicep].prix += quantite * stock[indices].prix;
-    (*panier)[indicep].stock += quantite;
-    stock[indices].stock=stock[indices].stock-quantite;
+    (*panier)[indicep].Prix += quantite * stock[indices].Prix;
+    (*panier)[indicep].Quantite += quantite;
+    stock[indices].Quantite=stock[indices].Quantite-quantite;
     printf("article ajouter avec succes\n\n");
 }
 
@@ -144,8 +135,8 @@ void afficherpanier(int tp,Produit* panier){
     printf("\n\n");
     float total=0;
     for(int i=0;i<tp;i++){
-        printf("nom : %s\ncategorie : %s\nprix a payer : %.2f euros\nquantite demandee : %d\n\n", panier[i].nom,panier[i].categorie,panier[i].prix,panier[i].stock);
-        total+=panier[i].prix;
+        printf("nom : %s\ncategorie : %s\nprix a payer : %.2f euros\nquantite demandee : %d\n\n", panier[i].Nom,panier[i].Categorie,panier[i].Prix,panier[i].Quantite);
+        total+=panier[i].Prix;
     }
     printf("total a payer : %.2f",total);
     printf("\n\n");
@@ -157,13 +148,13 @@ void listcaracteristique(Produit* stock,int t){
     printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
     scanf("%s",produit);
     for(int i=0;i<t;i++){
-        if (strncmp((stock+i)->nom,produit,50)==0){
+        if (strncmp((stock+i)->Nom,produit,50)==0){
             indice=i;
             break;
         }
     }
     printf("\n\n");
-    printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].nom,stock[indice].categorie,stock[indice].prix,stock[indice].stock);
+    printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].Nom,stock[indice].Categorie,stock[indice].Prix,stock[indice].Quantite);
     printf("\n\n");
 }
 
