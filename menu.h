@@ -30,3 +30,4 @@ Liste des textes lié à l'affichage des produits
 **********************************************/
 #define TXT_LISTE_PRODUIT_0 "Veuillez saisir le numéro d'une catégorie pour lister les produits correspondants.\n"
 #define TXT_LISTE_PRODUIT_1 "Appuyer sur une touche pour contiuer.\n"
+#define TXT_LISTE_PRODUIT_1 "Le numéro de catégorie saisi n'existe pas.\n"
