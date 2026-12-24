@@ -1,18 +1,25 @@
+/*********************************************
+Liste des bibliothèques standard du language C
+**********************************************/
 #include <stdio.h>
 #include <conio.h>
 #include <windows.h>
-#include <stdlib.h>
 #include <stdbool.h>
+
+/*********************************************
+Liste des bibliothèques application
+**********************************************/
 #include "stock.h"
 #include "menu.h"
-#include "const.h"
+#include "client.h"
+
 
 int main() {
     
     /* Variable locales */
     unsigned char choix = 0;
     bool continuer = true;
-    unsigned int choice;
+    // unsigned int choice;
 
     /* Point d'entrée */
     // Permet de définir l'encodage de la console en UTF-8 pour afficher correctement les caractères spéciaux telle que les accents.
@@ -28,7 +35,7 @@ int main() {
     }
     // Affichage du menu principal
     while(continuer){
-        // system("cls");
+        system("cls");
         printf(MENU_ACCUEIL_0);
         printf(MENU_ACCUEIL_1);
         printf(MENU_ACCUEIL_2);
@@ -37,15 +44,15 @@ int main() {
         choix = getch();
         switch(choix){
             case '1':
-                // printf("\nPas fini mais voici le mode client. \n");
-                if(Afficher_Categories() == false){
-                    fprintf(stderr, "Erreur lors de l'affichage des catégories.\n");
-                }
-                printf("entrer le numéro de la catégorie en question : ");
-                scanf("%u", &choice);
-                if(Afficher_Produits_Categorie(choice) == false){
-                    fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
-                };
+                affichage_menu_client();
+                // if(Afficher_Categories() == false){
+                //     fprintf(stderr, "Erreur lors de l'affichage des catégories.\n");
+                // }
+                // printf("entrer le numéro de la catégorie en question : ");
+                // scanf("%u", &choice);
+                // if(Afficher_Produits_Categorie(choice) == false){
+                //     fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
+                // };
                 break;
             case '2':
                 printf("\nPas fini mais voici le mode administrateur. \n");

@@ -1,15 +1,31 @@
+/*********************************************
+Liste des bibliothèques standard du language C
+**********************************************/
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
+
+
+/*********************************************
+Liste des bibliothèques application
+**********************************************/
 #include "stock.h"
 #include "const.h"
 #include "data.h"
 
+/*********************************************
+Liste des variables
+**********************************************/
 unsigned int * Liste_Categorie = NULL; 
 Produit * stock = NULL;
 unsigned int nb_produits = 0;
 unsigned int nb_categories = 0;
+
+/*********************************************
+Liste des fonctions locales au fichier
+**********************************************/
+bool Charge_Liste_Categories(void);
 
 /*
     
@@ -83,7 +99,12 @@ bool Charger_Stock(void){
     //         printf("Produit %d : %s, %s, %.2f, %d\n", i+1, stock[i].Categorie, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
     //     }
     // }
-    // /* Point de sortie */
+    if (succes == true)
+    {
+        // Le chargement du stock est ok ==> on charge la liste des catégories
+        succes = Charge_Liste_Categories();
+    }
+    /* Point de sortie */
     fclose(fichier);
     return succes;
 } 
@@ -134,11 +155,10 @@ bool Sauvegarder_Stock(void){
     return succes;
 }
 
-
 /*
- * Fonction : Afficher_Categories
+ * Fonction : Charge_Liste_Categories
  * ------------------------
- * Afficher les catégories de produits disponibles dans le stock.
+ * Charge en mémoire (tableau) les catégories du stock.
  *
  * Paramètre : Aucun paramètre.
  * 
@@ -147,7 +167,7 @@ bool Sauvegarder_Stock(void){
  *   - Faux si une erreur se produit.
  */
 
-bool Afficher_Categories(void){
+bool Charge_Liste_Categories(void){
     /* Variable locales */
     unsigned int CptCategorie = 0;
     bool DejaAjouter = false;
@@ -195,16 +215,44 @@ bool Afficher_Categories(void){
         }
     }
 
-    //Affichage des catégories distinctes si la liste a été correctement remplie
-    if(succes == true){
-        printf("Catégories disponibles :\n");
-        printf("[Cpt]\t[Indice dans le stock]\t[Nom catégorie]\n");
-        for(i=0 ; i<CptCategorie ; i++){
-            printf("%d\t%d\t%s\n", i+1, Liste_Categorie[i],stock[Liste_Categorie[i]].Categorie);
-        }
-    }
     /* Point de sortie */
     return succes;
+}
+
+/*
+ * Fonction : Afficher_Categories
+ * ------------------------
+ * Afficher les catégories de produits disponibles dans le stock.
+ *
+ * Paramètre : Aucun paramètre.
+ * 
+ * Retourne : Aucun
+ */
+
+void Afficher_Categories(void){
+    /* Variable locales */
+    unsigned int CptCategorie = 0;
+    unsigned int i;
+
+    /* Point d'entrée */
+    if (Liste_Categorie != NULL)
+    {
+        CptCategorie = sizeof(Liste_Categorie);
+        printf("Nombre de catégories distinctes : %d\n", CptCategorie);
+
+        //Affichage des catégories distinctes si la liste a été correctement remplie
+        printf("Catégories disponibles :\n");
+        // printf("[Cpt]\t[Indice dans le stock]\t[Nom catégorie]\n");
+        // for(i=0 ; i<CptCategorie ; i++){
+        //     printf("%d\t%d\t%s\n", i+1, Liste_Categorie[i],stock[Liste_Categorie[i]].Categorie);
+        // }
+        printf("[Numéro catégoriet]\t[Nom catégorie]\n");
+        for(i=0 ; i<CptCategorie ; i++){
+            printf("%d\t%s\n", i+1,stock[Liste_Categorie[i]].Categorie);
+        }
+    }
+
+    /* Point de sortie */
 }
 
 /*
@@ -226,50 +274,61 @@ bool Afficher_Produits_Categorie(unsigned int indice_categorie){
     bool succes = true;
     unsigned int *Liste_Produits_Categorie = NULL;
     unsigned int i;
-    unsigned int indice_tableau = Liste_Categorie[indice_categorie-1];
+    unsigned int indice_tableau = 0 ;
 
     /* Point d'entrée */
-
-    // Comptage du nombre de catégories distinctes
-    for(i = 0 ; i< nb_produits ; i++){
-        if(strcmp(stock[i].Categorie, stock[indice_tableau].Categorie) == 0){
-            CptProduits++;
+    if ( indice_categorie <= sizeof(Liste_Categorie) )
+    {
+        indice_tableau = Liste_Categorie[indice_categorie-1];
+        // Comptage du nombre de catégories distinctes
+        for(i = 0 ; i< nb_produits ; i++){
+            if(strcmp(stock[i].Categorie, stock[indice_tableau].Categorie) == 0){
+                CptProduits++;
+            }
         }
-    }
-    if (CptProduits<=0){
-        printf("il n'y a pas de produits dans cette catégorie. ");
-        succes=false;
-    }
-    else{
-        printf("Nombre de produits de la catégorie de manière distinctes : %d\n", CptProduits);
-    
-        //Allocation de mémoire pour la liste des catégories
-        Liste_Produits_Categorie = (unsigned int*)malloc(CptProduits * sizeof(unsigned int));
-        if(Liste_Produits_Categorie == NULL){
-            printf("Erreur lors de l'allocation de mémoire pour la liste des catégories.\n");
-            succes = false;
+        if (CptProduits<=0){
+            printf("il n'y a pas de produits dans cette catégorie. ");
+            succes=false;
         }
         else{
-            CptProduits = 0;
-            //Remplissage de la liste des indices de catégories distinctes
-            for(i=0 ; i<nb_produits ; i++){
-                if(strcmp(stock[i].Categorie, stock[indice_tableau].Categorie) == 0){
-                    Liste_Produits_Categorie[CptProduits] = i;
-                    CptProduits++;
+            printf("Nombre de produits de la catégorie de manière distinctes : %d\n", CptProduits);
+        
+            //Allocation de mémoire pour la liste des catégories
+            Liste_Produits_Categorie = (unsigned int*)malloc(CptProduits * sizeof(unsigned int));
+            if(Liste_Produits_Categorie == NULL){
+                printf("Erreur lors de l'allocation de mémoire pour la liste des catégories.\n");
+                succes = false;
+            }
+            else{
+                CptProduits = 0;
+                //Remplissage de la liste des indices de catégories distinctes
+                for(i=0 ; i<nb_produits ; i++){
+                    if(strcmp(stock[i].Categorie, stock[indice_tableau].Categorie) == 0){
+                        Liste_Produits_Categorie[CptProduits] = i;
+                        CptProduits++;
+                    }
                 }
             }
         }
-    }
 
-    //Affichage des catégories distinctes si la liste a été correctement remplie
-    if(succes == true){
-        system("cls");
-        printf("Produits de la catégorie :\n");
-        printf("[Cpt]\t[Indice dans le stock]\t[Nom catégorie]\n");
-        for(i=0 ; i<CptProduits ; i++){
-            printf("%d.\t%s\t%f\t%d\n", i+1, stock[Liste_Produits_Categorie[i]].Nom, stock[Liste_Produits_Categorie[i]].Prix, stock[Liste_Produits_Categorie[i]].Quantite);
+        //Affichage des catégories distinctes si la liste a été correctement remplie
+        if(succes == true){
+            printf("Produits de la catégorie %s :\n", stock[indice_tableau].Categorie);
+            printf("[Cpt]\t[Nom du produit]\t[Prix]\t[Quantité]\n");
+            for(i=0 ; i<CptProduits ; i++){
+                printf("%d\t%s\t%f\t%d\n"
+                    , i+1
+                    , stock[Liste_Produits_Categorie[i]].Nom
+                    , stock[Liste_Produits_Categorie[i]].Prix
+                    , stock[Liste_Produits_Categorie[i]].Quantite);
+            }
         }
     }
+    else
+    {
+        succes = false
+    }
+
 
     /* Point de sortie */
     return succes;
