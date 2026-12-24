@@ -6,17 +6,6 @@ void listcaracteristique(Produit* stock,int t);
 void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier);
 
-//Juste pour tester je mes un main mais je l'enlèverai.
-// int main(){
-//     int t=3;
-//     Produit stock[]={{"Cerise","fruit",1.34,70},{"Pomme","fruit",1.78,50},{"Courge","legume",3,10}};
-//     int tp=0;
-//     Produit* panier=(Produit*)malloc(0);
-//     menuprincipalclient(stock,t,tp,panier);
-//     free(panier);
-//     return 0;
-// }
-
 void listecategories(Produit* stock,int t){
     printf("\n\n");
     int numero=1;   //variable comptant le nombre de catégorie
