@@ -1,9 +1,6 @@
 #include "data.h"
 
-void listecategories(Produit* stock,int t);
-void listeproduit(Produit* stock,int t);
 void listcaracteristique(Produit* stock,int t);
-void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier);
 
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
