@@ -5,16 +5,17 @@ void listeproduit(Produit* stock,int t);
 void listcaracteristique(Produit* stock,int t);
 void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier);
+
 //Juste pour tester je mes un main mais je l'enlèverai.
-int main(){
-    int t=3;
-    Produit stock[]={{"Cerise","fruit",1.34,70},{"Pomme","fruit",1.78,50},{"Courge","legume",3,10}};
-    int tp=0;
-    Produit* panier=(Produit*)malloc(0);
-    menuprincipalclient(stock,t,tp,panier);
-    free(panier);
-    return 0;
-}
+// int main(){
+//     int t=3;
+//     Produit stock[]={{"Cerise","fruit",1.34,70},{"Pomme","fruit",1.78,50},{"Courge","legume",3,10}};
+//     int tp=0;
+//     Produit* panier=(Produit*)malloc(0);
+//     menuprincipalclient(stock,t,tp,panier);
+//     free(panier);
+//     return 0;
+// }
 
 void listecategories(Produit* stock,int t){
     printf("\n\n");
@@ -158,7 +159,7 @@ void listcaracteristique(Produit* stock,int t){
     printf("\n\n");
 }
 
-void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
+void affichage_menu_client(Produit* stock,int t,int tp,Produit* panier){
     char decision;
     bool continuer=true;
     while(continuer){
