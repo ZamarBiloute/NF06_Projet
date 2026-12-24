@@ -6,60 +6,6 @@ void listcaracteristique(Produit* stock,int t);
 void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier);
 
-void listecategories(Produit* stock,int t){
-    printf("\n\n");
-    int numero=1;   //variable comptant le nombre de catégorie
-    for(int i=0;i<t;i++){   //parcour la liste
-        bool present=0;
-        for(int j=0;j<i;j++){   //regarde si la catégorie n'a pas déjà été dite
-            if (strncmp((stock+i)->Categorie,(stock+j)->Categorie,30)==0){  //regarde si les catégories sont identiques
-                present=1;
-                break;
-            }
-        }
-        if (present==0){
-            printf("categorie numero %d : %s\n",numero,(stock+i)->Categorie);
-            numero++;
-        }
-    }
-    printf("\n\n");
-    }
-
-void listeproduit(Produit* stock,int t){
-    bool dedans=0;
-    while(true){
-        char categorie[50];
-        printf("\nentrer la categorie dont vous souhaitez voire les article   ");
-        fgets(categorie,50,stdin);
-        categorie[strcspn(categorie, "\n")] = '\0';
-        printf("\n\n");
-        for(int i=0;i<t;i++){
-            if (strncmp((stock+i)->Categorie,categorie,50)==0){
-                printf("%s\n",(stock+i)->Nom);
-                dedans=1;
-            }
-        }
-        if(dedans==1){
-            printf("\n\n");
-            return;
-        }
-        char decision;
-        printf("article non trouvee, voulez vous reessayer?(o/n)");
-        while (true){
-            scanf(" %c",&decision);
-            while(getchar()!='\n');
-            if(decision=='n'){
-                printf("\naction abandonnee\n\n");
-                return;
-            }
-            if (decision=='o'){
-                break;
-            }
-            printf("veuillez repondre par 'o' ou 'n'");
-        }
-    }
-}
-
 void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
     char produit[50];
     int quantite,indices,indicep;
