@@ -262,10 +262,11 @@ bool Afficher_Produits_Categorie(unsigned int indice_categorie){
     if( nb_categories > 0 ){
         system("cls");
         printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
-        printf("[Cpt] [Nom Produit]         [Prix]  [Quantité]\n");
+        printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
+
         for (i=0 , j=1 ; i < nb_produits;i++){
             if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){        
-                printf("%u     %-21.20s %3.2f    %d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
             }
         }
         succes = true;
