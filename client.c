@@ -133,7 +133,7 @@ void affichage_menu_client( void ){
 
           case '2':
           {
-            printf(TXT_LISTE_PRODUIT_0);
+            printf("\n" TXT_LISTE_PRODUIT_0);
 
             if (scanf("%d", &numero_categorie) == 1) {
               while (getchar() != '\n'); // Vide le '\n' restant
@@ -142,7 +142,7 @@ void affichage_menu_client( void ){
               getchar();
             } else {
               while (getchar() != '\n'); // Vide les lettres invalides
-              printf("Saisie invalide.\n");
+              printf(TXT_LISTE_PRODUIT_2);
             }
 
           } break;
