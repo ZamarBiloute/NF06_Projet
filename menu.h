@@ -23,11 +23,11 @@ Liste des textes de menu client
 /*********************************************
 Liste des textes lié à l'affichage des catégories
 **********************************************/
-#define TXT_LISTE_CATEGORIE_0 "Repérer le numéro de la catégorie puis appuyer sur une touche pour contiuer.\n"
+#define TXT_LISTE_CATEGORIE_0 "Repérer le numéro de la catégorie puis appuyer sur une touche pour continuer.\n"
 
 /*********************************************
 Liste des textes lié à l'affichage des produits
 **********************************************/
 #define TXT_LISTE_PRODUIT_0 "Veuillez saisir le numéro d'une catégorie pour lister les produits correspondants.\n"
 #define TXT_LISTE_PRODUIT_1 "Appuyer sur une touche pour contiuer.\n"
-#define TXT_LISTE_PRODUIT_1 "Le numéro de catégorie saisi n'existe pas.\n"
+#define TXT_LISTE_PRODUIT_2 "Le numéro de catégorie saisi n'existe pas.\n"
