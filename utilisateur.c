@@ -97,18 +97,38 @@ void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
         }
         for(int i=0;i<t;i++){
             if (strncmp((stock+i)->Nom,produit,50)==0){//cherche le produit dans la liste des produits
+                if (stock[i].Quantite-quantitedsp==0){//Si le produit n'est plus disponible, l'action est abandonnée et le client revient au menu client
+                    printf("Le produit n'est plus disponible\n\n");
+                    return;
+                }
+                bool continuerbisbis=1;
                 printf("En combien d'exemplaire le voulez vous?   ");
-                scanf("%d",&quantite);
+                while(continuerbisbis){//permet de gerer les erreurs de saisie de l'utilisateur (!si un nombre a virgule est rentree, il est pour le moment tronque)
+                    continuerbisbis=!(scanf("%d",&quantite));
+                    while(getchar()!='\n');
+                    if (continuerbisbis==1 || quantite<=0){
+                        printf("la saisie est invalide, veuillez rentrer un nombre    ");
+                        continuerbisbis=1;                    }
+                }
                 if (quantite>stock[i].Quantite-quantitedsp && stock[i].Quantite!=-1){//regarde si la quantite demandee est superieur a celle disponible
-                    int decision;
+                    bool continuer3=1;
+                    char decision;
                     printf("la quantite maximal qu'il est possible d'ajouter est de %d. Souhaiter-vous ajouter cette quantitee maximal (taper 1) ou abandoner l'ajout ( taper 2)",stock[i].Quantite-quantitedsp);
-                    scanf("%d",&decision);
-                    if (decision==1){
-                        quantite=stock[i].Quantite-quantitedsp;//met la quantite demande a la quantite maximal disponible
-                    }
-                    else{
-                        printf("ajout abandonne\n");
-                        return;
+                    while(continuer3){
+                        scanf("%c",&decision);
+                        while(getchar()!='\n');
+                        if (decision=='1'){
+                            quantite=stock[i].Quantite-quantitedsp;//met la quantite demande a la quantite maximal disponible
+                            continuer3=0;
+                        }
+                        else if (decision=='2') {
+                            printf("ajout abandonne\n\n");
+                            return;
+                        }
+                        else {
+                            printf("taper 1 pour continuer ou 2 pour abandonner    ");
+
+                        }
                     }
                 }
                 indices=i;//sauvegarde l'indice du produit dans stock
@@ -201,6 +221,15 @@ void validerpanier(Produit* stock,int t,int* tp,Produit** panier){
     printf("saisir l'adresse   ");
     fgets(adresse,50,stdin);
     adresse[strcspn(adresse,"\n")]='\0';
+    for(int i=0;i<*tp;i++){//mes a jour les stock (pour l'instant ca fonctionne pas, ca beugue au niveau de l'adresse)
+        for(int j=0;j<t;j++){
+            if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)){
+                if ((stock+j)->Quantite!=-1){
+                    (stock+j)->Quantite-=((*panier)+i)->Quantite;
+                }
+            }
+        }  
+    }
 }
 
 void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
