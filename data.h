@@ -1,4 +1,7 @@
 /*liste des macros */
+#ifndef _DATA_H
+#define _DATA_H
+
 #define MAX_TAILLE 256
 
 #include <stdio.h>
@@ -31,3 +34,5 @@ extern Produit *stock;
 extern Commande *Liste_Categorie;
 
 extern Commande *commande;
+
+#endif
