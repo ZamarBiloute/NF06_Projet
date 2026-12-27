@@ -26,6 +26,7 @@ typedef struct Commande {               /*pas de contenu de la commande*/
     char adresse[100];
     float total;
     int priorite; // 1 = �lev�e, 2 = normale
+    Produit *contenue;
     struct Commande* next;
 } Commande;
 
