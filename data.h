@@ -31,7 +31,7 @@ typedef struct Commande {               /*pas de contenu de la commande*/
 
 /*liste des variables globales du projet */
 extern Produit *stock;
-extern Commande *Liste_Categorie;
+extern unsigned int *Liste_Categorie;
 
 extern Commande *commande;
 

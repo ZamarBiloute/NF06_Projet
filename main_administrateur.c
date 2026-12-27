@@ -1,6 +1,5 @@
 #include "data.h"
 
-
 /*
 Commande* enfiler(int id, char adresse[100], float total, int priorite){
     Commande *pNew;
@@ -17,14 +16,15 @@ Commande* enfiler(int id, char adresse[100], float total, int priorite){
     return (pNew);
 }
 */
+
 void defiler_de_base(){
-    Commande *ptr = Liste_Categorie;
-    Liste_Categorie = Liste_Categorie->next;
+    Commande *ptr = commande;
+    commande = commande->next;
     free(ptr);
 }
 
 void defiler(Commande *a_supprimer){
-    Commande **courant = &Liste_Categorie;
+    Commande **courant = &commande;
 
     while (*courant != NULL && *courant != a_supprimer){
         courant = &((*courant)->next);
@@ -36,37 +36,37 @@ void defiler(Commande *a_supprimer){
     }
 }
 
-
 /*
 Commande* choix_de_la_commande(int *nb_de_1){     //attention � l'utilisation des poitneurs
     // Où est implémenter le nb_de_1 ??????
-    int nb_prio = Liste_Categorie->priorite;
+    int nb_prio = commande->priorite;
 
     if (nb_de_1<2){
         if (nb_prio == 1){
             nb_de_1 +=1;
-            return (Liste_Categorie);
+            return (commande);
         }
         else{       // !!!!! si il n'y a que des priorit� 1 il va y avoir une erreur
-            return (choix_de_la_commande(Liste_Categorie->next, nb_de_1));     // pas sur que la recursive marche (La faire à la main)
+            return (choix_de_la_commande(commande->next, nb_de_1));     // pas sur que la recursive marche (La faire à la main)
         }
     }
     if (nb_de_1 == 2){
         if (nb_prio == 2){
             nb_de_1 = 0;
-            return (Liste_Categorie);
+            return (commande);
         }
         else{       // !!!!! si il n'y a que des priorit� 2
-            return (choix_de_la_commande(Liste_Categorie->next, nb_de_1));
+            return (choix_de_la_commande(commande->next, nb_de_1));
         }
     }       // !!!!!!!!!!manque un return , v�rif tout les cas et faire un cas de s�curit�
 }
 */
-Commande* choix_de_la_commande(int *nb_de_1){     //attention � l'utilisation des poitneurs
-    Commande *courant = Liste_Categorie;
+
+Commande* choix_de_la_commande(int *nb_de_1){
+    Commande *courant = commande;
 
     int priorite_necessaire;
-    int nb_prio = Liste_Categorie->priorite;
+    int nb_prio = commande->priorite;
 
     if (*nb_de_1 < 2) {
         priorite_necessaire = 1;
@@ -84,10 +84,9 @@ Commande* choix_de_la_commande(int *nb_de_1){     //attention � l'utilisation 
         courant = courant->next;
     }
 
-    courant = Liste_Categorie;
+    courant = commande;
     return (courant);
 }
-
 
 void ecriture_fichier(Commande *List){
     time_t maintenant = time(NULL);     //recupère information utile
@@ -136,8 +135,8 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
         scanf("%d", &choix);
 
         if (choix == 1){
-            (*total_livraison) += 1;          /*attention a l'utilisation des pointeur*/
-            (*chiffre_d_affaire) += List->total;          /*attention a l'utilisation des pointeur*/
+            (*total_livraison) += 1;
+            (*chiffre_d_affaire) += List->total;
 
             if (List->priorite == 1) {
                 (*nb_de_1)++;
