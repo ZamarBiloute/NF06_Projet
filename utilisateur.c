@@ -214,7 +214,7 @@ void listcaracteristique(Produit* stock,int t){
 }
 void validerpanier(Produit* stock,int t,int* tp,Produit** panier){
     int priorite;
-    char* adresse;
+    char adresse[50];
     printf("saisir le niveau de priorité pour la commande    ");
     scanf("%d",&priorite);
     while(getchar()!='\n');
@@ -262,6 +262,9 @@ void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
                 break;
             case '7':
                 continuer=false;
+                break;
+            case 'q':
+            /////////////////////////////////////////////////////
                 break;
             default:
                 printf("\naction non proposee\n\n");
