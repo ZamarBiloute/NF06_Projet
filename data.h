@@ -1,6 +1,13 @@
 /*liste des macros */
 #define MAX_TAILLE 256
 
+#include <stdio.h>
+#include <conio.h>
+#include <windows.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <time.h>
+
 /*liste des structures du projet*/
 typedef struct{
     char Categorie[MAX_TAILLE];
@@ -21,6 +28,6 @@ typedef struct Commande {               /*pas de contenu de la commande*/
 
 /*liste des variables globales du projet */
 extern Produit *stock;
-extern unsigned int*Liste_Categorie;
+extern Commande *Liste_Categorie;
 
 extern Commande *commande;
