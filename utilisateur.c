@@ -1,23 +1,23 @@
 #include "data.h"
 
-void listecategories(Produit* stock,int t);
-void listeproduit(Produit* stock,int t);
-void listcaracteristique(Produit* stock,int t);
-void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier);
-void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier);
-void validerpanier(Produit* stock,int t,int* tp,Produit** panier);
+void listecategories(Produit* stock);
+void listeproduit(Produit* stock);
+void listcaracteristique(Produit* stock);
+void menuprincipalclient(Produit* stock,int tp,Produit* panier);
+void ajouteraupanier(Produit* stock,int* tp,Produit** panier);
+void validerpanier(Produit* stock,int* tp,Produit** panier);
 //Juste pour tester je mes un main mais je l'enlèverai.
+unsigned int t = 4;
 int main(){
-    int t=4;
     Produit stock[]={{"fruit","Cerise",1.34,70},{"fruit","Pomme",1.78,50},{"legume","Courge",3,10},{"legume","Courgette",2,-1}};
     int tp=0;
     Produit* panier=(Produit*)malloc(0);
-    menuprincipalclient(stock,t,tp,panier);
+    menuprincipalclient(stock,tp,panier);
     free(panier);
     return 0;
 }
 
-void listecategories(Produit* stock,int t){
+void listecategories(Produit* stock){
     printf("\n\n");
     int numero=1;   //variable comptant le nombre de catégorie
     for(int i=0;i<t;i++){   //parcour la liste
@@ -36,7 +36,7 @@ void listecategories(Produit* stock,int t){
     printf("\n\n");
     }
 
-void listeproduit(Produit* stock,int t){
+void listeproduit(Produit* stock){
     bool continuer=1;
     while(continuer){
         char categorie[50];
@@ -78,7 +78,7 @@ void listeproduit(Produit* stock,int t){
     }
 }
 
-void ajouteraupanier(Produit* stock,int t,int* tp,Produit** panier){
+void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
     char produit[50];
     int quantite,indices,indicep=-1;
     int quantitedsp=0;
@@ -197,7 +197,7 @@ void afficherpanier(int tp,Produit* panier){
     printf("\n\n");
 }
 
-void listcaracteristique(Produit* stock,int t){
+void listcaracteristique(Produit* stock){
     int indice;
     char produit[50];
     printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
@@ -212,59 +212,72 @@ void listcaracteristique(Produit* stock,int t){
     printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].Nom,stock[indice].Categorie,stock[indice].Prix,stock[indice].Quantite);
     printf("\n\n");
 }
-void validerpanier(Produit* stock,int t,int* tp,Produit** panier){
+void validerpanier(Produit* stock,int* tp,Produit** panier){
     int priorite;
     char adresse[50];
-    printf("saisir le niveau de priorité pour la commande    ");
+    bool continuer=1;
+     printf("saisir le niveau de priorite pour la commande ( 1 = eleve, 2 = normal )    ");
+    while (continuer){
+        scanf("%d",&priorite);
+        while(getchar()!='\n');
+        if (priorite==1 || priorite==2){
+            continuer=0;
+        }
+        else{
+            printf("veuillez saisir 1 ou 2");
+        }
+    }
     scanf("%d",&priorite);
     while(getchar()!='\n');
-    printf("saisir l'adresse   ");
+    printf("saisir l'adresse   ");// Est ce que on doit ameliorer la saisie de l'adresse avec par exemple plusieur caté ville rue numéro code postal...?
     fgets(adresse,50,stdin);
     adresse[strcspn(adresse,"\n")]='\0';
-    for(int i=0;i<*tp;i++){//mes a jour les stock (pour l'instant ca fonctionne pas, ca beugue au niveau de l'adresse)
+    for(int i=0;i<*tp;i++){
+        printf("%d       ",i);
         for(int j=0;j<t;j++){
-            if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)){
+            printf("%d  ",j);
+            if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)==0){
                 if ((stock+j)->Quantite!=-1){
-                    (stock+j)->Quantite-=((*panier)+i)->Quantite;
+                    (stock+j)->Quantite=(stock+j)->Quantite-((*panier)+i)->Quantite;
                 }
             }
         }  
     }
 }
 
-void menuprincipalclient(Produit* stock,int t,int tp,Produit* panier){
+void menuprincipalclient(Produit* stock,int tp,Produit* panier){
     char decision;
     bool continuer=true;
     while(continuer){
 
-        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : revenir au menu d'acceuil\n8 : fermer le programme\n");
+        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : revenir au menu d'acceuil\nq : fermer le programme ( rien ne sera enregistre )\n");
         printf("taper le chiffre associee a l'action que vous souhaitez realiser    ");
         scanf(" %c",&decision);
         while(getchar()!='\n');
         switch (decision){
             case '1':
-                listecategories(stock,t);
+                listecategories(stock);
                 break;
             case '2':
-                listeproduit(stock,t);
+                listeproduit(stock);
                 break;
             case '3':
-                listcaracteristique(stock,t);
+                listcaracteristique(stock);
                 break;
             case '4':
                 afficherpanier(tp,panier);
                 break;
             case '5':
-                ajouteraupanier(stock,t,&tp,&panier);
+                ajouteraupanier(stock,&tp,&panier);
                 break;
             case '6':
-                validerpanier(stock,t,&tp,&panier);
+                validerpanier(stock,&tp,&panier);
                 break;
             case '7':
                 continuer=false;
                 break;
             case 'q':
-            /////////////////////////////////////////////////////
+                exit(0);
                 break;
             default:
                 printf("\naction non proposee\n\n");
