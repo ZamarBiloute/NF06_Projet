@@ -227,8 +227,6 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             printf("veuillez saisir 1 ou 2");
         }
     }
-    scanf("%d",&priorite);
-    while(getchar()!='\n');
     printf("saisir l'adresse   ");// Est ce que on doit ameliorer la saisie de l'adresse avec par exemple plusieur caté ville rue numéro code postal...?
     fgets(adresse,50,stdin);
     adresse[strcspn(adresse,"\n")]='\0';
