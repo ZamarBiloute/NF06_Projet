@@ -6,13 +6,14 @@
 #include "stock.h"
 #include "menu.h"
 #include "const.h"
+#include "data.h"
 
 int main() {
     
     /* Variable locales */
     unsigned char choix = 0;
     bool continuer = true;
-    unsigned int choice;
+    char choice[MAX_TAILLE];
 
     /* Point d'entrée */
     // Permet de définir l'encodage de la console en UTF-8 pour afficher correctement les caractères spéciaux telle que les accents.
@@ -42,10 +43,11 @@ int main() {
                     fprintf(stderr, "Erreur lors de l'affichage des catégories.\n");
                 }
                 printf("entrer le numéro de la catégorie en question : ");
-                scanf("%u", &choice);
-                if(Afficher_Produits_Categorie(choice) == false){
-                    fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
-                };
+                if(fgets(choice,256,stdin)){
+                    if(Afficher_Produits_Categorie(choice) == false){
+                        fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
+                    };
+                }
                 break;
             case '2':
                 printf("\nPas fini mais voici le mode administrateur. \n");

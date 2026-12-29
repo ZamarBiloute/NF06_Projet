@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
+#include <ctype.h>
 #include "stock.h"
 #include "const.h"
 #include "data.h"
@@ -12,6 +13,7 @@ unsigned int nb_produits = 0;
 unsigned int nb_categories = 0;
 
 bool Creer_Liste_Categorie();
+char *to_lower(char *s);
 
 /*
     
@@ -249,32 +251,87 @@ bool Afficher_Categories(void){
  *   - Vrai si la liste des produits de la catégories sont bien affichés.
  *   - Faux si une erreur se produit.
  */
-
-bool Afficher_Produits_Categorie(unsigned int indice_categorie){
+bool Afficher_Produits_Categorie(char categorie_choisie[]){
+    
     /* Variable locales */
     bool succes = true;
-    unsigned int i, j = 0;
-    unsigned int indice_stock_categorie = Liste_Categorie[indice_categorie-1];
-
+    bool existe = false;
+    unsigned int i,j;
+    char * nom_categorie = NULL;
+    unsigned long indice_stock_categorie = strtoul(categorie_choisie,&nom_categorie,10);
+    
     /* Point d'entrée */
 
-    //Affichage des catégories distinctes si la liste a été correctement remplie
-    if( nb_categories > 0 ){
-        system("cls");
-        printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
-        printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
+    if(indice_stock_categorie > 0 && indice_stock_categorie <= nb_produits){
+            
+            indice_stock_categorie -= 1;
+            indice_stock_categorie = Liste_Categorie[indice_stock_categorie];
 
-        for (i=0 , j=1 ; i < nb_produits;i++){
-            if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){        
-                printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+            system("cls");
+            printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
+            printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
+
+            for (i=0 , j=1 ; i < nb_produits;i++){
+                if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){        
+                    printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                }
             }
-        }
-        succes = true;
+            succes = true;
+    }
+    else if(nom_categorie!=NULL){
+            nom_categorie[strcspn(nom_categorie,"\n")] = '\0';
+
+            // On vérifie d'abord si la catégorie saisie existe
+            for ( i = 0, existe = false ; i < nb_categories && existe == true ; i++)
+            {
+                if (strcmp(stock[i].Categorie,stock[indice_stock_categorie].Categorie) == 0)
+                {
+                    existe = true;
+                }
+
+            }
+            
+            system("cls");
+            if (existe)
+            {
+                printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
+                printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
+
+                for( i = 0, j = 1; i < nb_produits ; i++ ){
+                    if(strcmp(to_lower(stock[i].Categorie), to_lower(nom_categorie)) == 0){
+                        printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                    }
+                }
+            } else 
+            {
+                printf("\nLa catégorie saisie n'existe pas dans le stock !\n");
+                succes = false;
+            }
+            
     }
     else{
-        succes = false;
+            succes = false;
     }
+
     /* Point de sortie */
     return succes;
 }
 
+    /*
+ * Fonction : to_lower
+ * ------------------------
+ * Convertit une chaine de caractère en minuscule
+ *
+ * Paramètre : Chaine de caractère 
+ * 
+ * Retourne : la chaine converti
+ */
+char *to_lower(char *s) {
+    if (s == NULL) {
+        return NULL;
+    }
+    for (size_t i = 0; s[i] != '\0' ; i++) {
+        s[i] = (char)tolower((unsigned char)s[i]);
+    }
+    return s;
+}
