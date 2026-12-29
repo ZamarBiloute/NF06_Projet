@@ -274,8 +274,18 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
             printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
             printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
             for (i=0 , j=1 ; i < nb_produits;i++){
-                if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){        
-                    printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){      
+                    switch(stock[i].Quantite){
+                        case -1:
+                            printf("%-8d %-25s %10.2f %12s\n", j++, stock[i].Nom, stock[i].Prix, "Illimité");
+                            break;
+                        case 0:
+                            printf("%-8d %-25s %10.2f %12s\n", j++, stock[i].Nom, stock[i].Prix, "Indisponible");
+                            break;
+                        default:
+                            printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                            break;
+                    } 
                 }
             }
             succes = true;
@@ -305,11 +315,21 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
                 for( i = 0, j = 1; i < nb_produits ; i++ ){
                     strcpy(categorie_cours, stock[i].Categorie);
                     if(strcmp(to_lower(categorie_cours), to_lower(categorie_chercher)) == 0){
-                        printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                        switch(stock[i].Quantite){
+                            case -1:
+                                printf("%-8d %-25s %10.2f %12s\n", j++, stock[i].Nom, stock[i].Prix, "Illimité");
+                                break;
+                            case 0:
+                                printf("%-8d %-25s %10.2f %12s\n", j++, stock[i].Nom, stock[i].Prix, "Indisponible");
+                                break;
+                            default:
+                                printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
+                                break;
+                        }
                     }
                 }
-            } else 
-            {
+            } 
+            else{
                 printf("\nLa catégorie %s n'existe pas dans le stock !\n", nom_categorie);
                 succes = false;
             }

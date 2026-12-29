@@ -13,7 +13,7 @@ Accessoires_Mode;Echarpe_En_Laine;25.00;34
 Electromenager;Cafetiere_Filtre;39.99;22
 Cyclisme;Pompe_A_Velo;17.90;25
 Livre;Manuel_Physique;45.00;18
-Decoration;Coussin_Decoratif;17.50;42
+Decoration;Coussin_Decoratif;17.50;-1
 Textile;Jean_Denim;49.90;40
 Audio;Casque_Bluetooth;59.90;16
 Fournitures_Scolaires;Trousse_Ecolier;9.90;44
