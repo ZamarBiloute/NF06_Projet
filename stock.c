@@ -270,9 +270,9 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
             indice_stock_categorie = Liste_Categorie[indice_stock_categorie];
 
             system("cls");
+            // Affichage des produits de la catégorie à l'aide du numéro de la catégorie
             printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
             printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
-
             for (i=0 , j=1 ; i < nb_produits;i++){
                 if(strcmp(stock[i].Categorie, stock[indice_stock_categorie].Categorie) == 0){        
                     printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
@@ -298,6 +298,7 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
             system("cls");
             if (existe)
             {
+                // Affichage des produits de la catégorie à l'aide du nom de la catégorie
                 printf("Produits de la catégorie :%s\n", stock[indice_stock_categorie].Categorie);
                 printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
 
@@ -335,6 +336,7 @@ char *to_lower(char *s) {
     if (s == NULL) {
         return NULL;
     }
+    // Conversion en minuscule de chaque caractère
     for (size_t i = 0; s[i] != '\0' ; i++) {
         s[i] = (char)tolower((unsigned char)s[i]);
     }
