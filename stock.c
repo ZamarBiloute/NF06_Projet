@@ -256,6 +256,8 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
     /* Variable locales */
     bool succes = true;
     bool existe = false;
+    char categorie_cours[MAX_TAILLE];
+    char categorie_chercher[MAX_TAILLE];
     unsigned int i,j;
     char * nom_categorie = NULL;
     unsigned long indice_stock_categorie = strtoul(categorie_choisie,&nom_categorie,10);
@@ -280,11 +282,13 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
     }
     else if(nom_categorie!=NULL){
             nom_categorie[strcspn(nom_categorie,"\n")] = '\0';
+            strcpy(categorie_chercher, nom_categorie);
 
             // On vérifie d'abord si la catégorie saisie existe
-            for ( i = 0, existe = false ; i < nb_categories && existe == true ; i++)
+            for ( i = 0, existe = false ; i < nb_categories && existe == false ; i++)
             {
-                if (strcmp(stock[i].Categorie,stock[indice_stock_categorie].Categorie) == 0)
+                strcpy(categorie_cours, stock[Liste_Categorie[i]].Categorie);
+               if (strcmp(to_lower(categorie_cours),to_lower(categorie_chercher)) == 0)
                 {
                     existe = true;
                 }
@@ -298,13 +302,14 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
                 printf("%-8s %-25s %10s %12s\n", "[Cpt]", "[Nom du produit]", "[Prix]", "[Quantité]");
 
                 for( i = 0, j = 1; i < nb_produits ; i++ ){
-                    if(strcmp(to_lower(stock[i].Categorie), to_lower(nom_categorie)) == 0){
+                    strcpy(categorie_cours, stock[i].Categorie);
+                    if(strcmp(to_lower(categorie_cours), to_lower(categorie_chercher)) == 0){
                         printf("%-8d %-25s %10.2f %12d\n", j++, stock[i].Nom, stock[i].Prix, stock[i].Quantite);
                     }
                 }
             } else 
             {
-                printf("\nLa catégorie saisie n'existe pas dans le stock !\n");
+                printf("\nLa catégorie %s n'existe pas dans le stock !\n", nom_categorie);
                 succes = false;
             }
             
