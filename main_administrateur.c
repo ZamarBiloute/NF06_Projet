@@ -145,22 +145,19 @@ void ecriture_fichier(Commande *List){
 
 void afficherListe(Commande* tete) {
     Commande* courant = tete;
-    while (courant != NULL) {
         printf("\n==================================================\n");
         printf("ID: %d | Adresse: %s | Priorite: %d | Total: %.2f EUR\n",
                courant->id, courant->adresse, courant->priorite, courant->total);
 
-        if (courant->contenue != NULL) {
-            for (size_t i = 0; courant->contenue[i].Nom[0] != '\0'; i++) {
-                printf("  - [%s] %s : %.2f EUR | Quantite: %d\n",
-                       courant->contenue[i].Categorie,
-                       courant->contenue[i].Nom,
-                       courant->contenue[i].Prix,
+        for (size_t i = 0; courant->contenue[i].Nom[0] != '\0'; i++) {
+            printf("  - [%s] %s : %.2f EUR | Quantite: %d\n",
+                    courant->contenue[i].Categorie,
+                courant->contenue[i].Nom,
+                    courant->contenue[i].Prix,
                        courant->contenue[i].Quantite);
-            }
         }
-        courant = courant->next;
-    }
+
+
     printf("\n==================================================\n");
 }
 
@@ -179,14 +176,14 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
 
     while (continu == true){
         printf("\n1: Afficher le contenu de la commande \n");
-        printf("2: La commande a fini d'etre traite \n");
-        printf("3: La commande ne sera pas traiter tout de suite \n");
-        printf("4: Quelle est votre choix ? ");
+        printf("2: La commande a fini d'etre traitee \n");
+        printf("3: La commande ne sera pas traitee tout de suite \n");
+        printf("4: Quel est votre choix ? ");
         scanf("%d", &choix);
 
 
         if (choix == 1){
-            afficherListe(commande);
+            afficherListe(List);
         }
         else if (choix == 2){
             (*total_livraison) += 1;
@@ -199,9 +196,9 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
                 *nb_de_1 = 0;
             }
 
-            printf("\nLa commande a ete effectue. \n");
+            printf("\nLa commande a ete effectuee. \n");
             printf("Le chiffre d'affaire est : %.2f euros.\n", *chiffre_d_affaire);
-            printf("Le nombre total de commande est : %d \n", *total_livraison);
+            printf("Le nombre total de commandes est : %d \n", *total_livraison);
 
             ecriture_fichier(List);
 
@@ -209,7 +206,7 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
             continu = false;
         }
         else if (choix == 3){
-            printf("\nLa commande n'a pas etait traite. \n");
+            printf("\nLa commande n'a pas ete traitee. \n");
             continu = false;
         }
         else{
@@ -251,11 +248,11 @@ int main(){
     while (continuer == true){
         printf("\n========== MENU ADMINISTRATEUR ==========\n");
         printf("1: Traiter une commande \n");
-        printf("2: Nombre total de livraison effectuees \n");
+        printf("2: Nombre total de livraisons effectuees \n");
         printf("3: Chiffre d'affaire total genere \n");
         printf("4: Quitter \n");
 
-        printf("Quelle est votre choix d'action : ");
+        printf("Quel est votre choix d'action : ");
         scanf("%d", &choix);
 
         if (choix == 1){
@@ -267,7 +264,7 @@ int main(){
             }
         }
         else if (choix == 2){
-            printf("\nLe nombre total de livraison est: %d.\n", total_livraison);
+            printf("\nLe nombre total de livraisons est: %d.\n", total_livraison);
         }
         else if (choix == 3){
             printf("\nLe chiffre d'affaire genere est: %.2f euros. \n", chiffre_d_affaire);
@@ -276,7 +273,7 @@ int main(){
             continuer = false;
         }
         else{
-            printf("votre choix n'existe pas\n");
+            printf("\nVotre choix n'existe pas\n");
         }
     }
     return (0);
