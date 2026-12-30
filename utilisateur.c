@@ -185,6 +185,10 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
     }
 }
 void retireraupanier(Produit* stock,int* tp,Produit** panier){
+    if (*tp==0){
+        printf("\nIl est impossible d'enlever des articles a un panier vide\n\n");
+        return;
+    }
     printf("Voici les articles actuellement présent dans le panier\n\n");
     afficherpanier(*tp,*panier);
     char produit[50];
@@ -310,8 +314,8 @@ void listcaracteristique(Produit* stock){
     printf("\n\n");
 }
 void validerpanier(Produit* stock,int* tp,Produit** panier){
-    if (*panier==NULL){
-        printf("impossible de valider une commande avec un panier vide");
+    if (*tp==0){
+        printf("\nimpossible de valider une commande avec un panier vide\n\n");
         return;
     }
     int priorite;
@@ -411,7 +415,7 @@ void menuprincipalclient(Produit* stock,int tp,Produit* panier){
     printf("\n========== MENU CLIENT ==========\n");
     while(continuer){
 
-        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : revenir au menu d'acceuil\nq : fermer le programme ( votre panier ne sera pas enregistre )\n");
+        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : retirer un article du panier\n8 : revenir au menu d'acceuil ( votre panier sera perdu )\nq : fermer le programme ( votre panier sera perdu )\n");
         printf("taper le chiffre associee a l'action que vous souhaitez realiser    ");
         scanf(" %c",&decision);
         while(getchar()!='\n');
@@ -435,6 +439,9 @@ void menuprincipalclient(Produit* stock,int tp,Produit* panier){
                 validerpanier(stock,&tp,&panier);
                 break;
             case '7':
+                retireraupanier(stock,&tp,&panier);
+                break;
+            case '8':
                 continuer=false;
                 break;
             case 'q':
