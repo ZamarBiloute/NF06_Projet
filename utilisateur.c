@@ -353,6 +353,17 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             }
         }  
     }
+    Produit* temp = realloc(*panier, sizeof(Produit)*(*tp+1));//agrandit le panier afin de mettre une fin permettant de signaler la fin du panier 
+    if (temp != NULL){
+        *panier = temp;
+        *tp=*tp+1;
+        char fin[1]={'\0'};
+        strcpy((*panier)[*tp-1].Nom,fin);
+    }
+    else{
+        printf("la validation du panier a echoue");
+        return;
+    }
     ajouterCommande(&commande, adresse, priorite, *panier , (*tp));//faire le id
     free(*panier);
     *panier=NULL;
@@ -362,8 +373,8 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
 Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
     Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
     if (nouvelle == NULL) {
-        perror("Erreur d'allocation memoire");
-        exit(EXIT_FAILURE);
+        printf("Erreur d'allocation memoire");//perror?
+        exit(1);
     }
     nouvelle->id = id;
     strcpy(nouvelle->adresse, adresse);
@@ -376,8 +387,8 @@ Commande* creerCommande(int id,const char* adresse, int priorite, Produit* liste
     if (nbProduits > 0 && listeProduits != NULL) {
         nouvelle->contenue = (Produit*)malloc(nbProduits * sizeof(Produit));
         if (nouvelle->contenue == NULL) {
-            perror("Erreur d'allocation memoire pour les produits");
-            exit(EXIT_FAILURE);
+            printf("Erreur d'allocation memoire pour les produits");
+            exit(1);
         }
         for (int i = 0; i < nbProduits; i++) {
             nouvelle->contenue[i] = listeProduits[i];
@@ -443,10 +454,10 @@ void menuprincipalclient(Produit* stock,int tp,Produit* panier){
                 break;
             case '8':
                 continuer=false;
-                break;
+                break;//retourner true
             case 'q':
             ///enregistrement des donnée à gérer 
-                exit(0);
+                exit(0);//retourner false
             default:
                 printf("\naction non proposee\n\n");
         }
