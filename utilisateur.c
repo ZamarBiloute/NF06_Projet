@@ -6,8 +6,13 @@ void listcaracteristique(Produit* stock);
 void menuprincipalclient(Produit* stock,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int* tp,Produit** panier);
 void validerpanier(Produit* stock,int* tp,Produit** panier);
+Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
+void ajouterCommande(Commande** tete, const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
+void retireraupanier(Produit* stock,int* tp,Produit** panier);
+void afficherpanier(int tp,Produit* panier);
 //Juste pour tester je mes un main mais je l'enlèverai.
 unsigned int t = 4;
+Commande *commande = NULL;
 int main(){
     Produit stock[]={{"fruit","Cerise",1.34,70},{"fruit","Pomme",1.78,50},{"legume","Courge",3,10},{"legume","Courgette",2,-1}};
     int tp=0;
@@ -80,10 +85,8 @@ void listeproduit(Produit* stock){
 
 void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
     char produit[50];
-    int quantite,indices,indicep=-1;
-    int quantitedsp=0;
+    int quantite,indices,indicep=-1,quantitedsp=0;
     bool continuer=1;
-    bool dedans=0;
     while(continuer){
         printf("entrer l'article que vous souhaitez ajouter au panier   ");
         fgets(produit,50,stdin);
@@ -139,7 +142,7 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
         if (continuer==0){
             if (indicep==-1){//si le produit n'était pas dans le panier
                 Produit* temp = realloc(*panier, sizeof(Produit)*(*tp+1));//agrandit le panier
-                if (temp != NULL){//initialise le produit dans le panier a zero si aggrandissement a fonctionner
+                if (temp != NULL){//initialise le produit dans le panier a zero si l'aggrandissement a fonctionne
                     *panier = temp;
                     *tp=*tp+1;
                     indicep=*tp-1;
@@ -156,6 +159,100 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
             (*panier)[indicep].Prix += quantite * stock[indices].Prix;//augmente la quantite et le prix dans le panier en fonction de la demande par l'utilisateur
             (*panier)[indicep].Quantite += quantite;
             printf("article ajouter avec succes\n\n");
+        }
+        else {
+            char decision;
+            bool continuerbis=1;
+            printf("produit non trouvee, voulez vous reessayer?(o/n)");
+            while (continuerbis){
+                scanf(" %c",&decision);
+                while(getchar()!='\n');
+                switch (decision){
+                    case 'n':
+                        printf("\naction abandonnee\n\n");
+                        continuerbis=0;
+                        continuer=0;
+                        break;
+                    case 'o':
+                        continuerbis=0;
+                        break;
+                    default :
+                        printf("veuillez repondre par 'o' ou 'n'");
+                }
+            
+            }
+        }
+    }
+}
+void retireraupanier(Produit* stock,int* tp,Produit** panier){
+    printf("Voici les articles actuellement présent dans le panier\n\n");
+    afficherpanier(*tp,*panier);
+    char produit[50];
+    int quantite,indices;
+    bool continuer=1;
+    while(continuer){
+        printf("entrer l'article que vous souhaitez retirer du panier   ");
+        fgets(produit,50,stdin);
+        produit[strcspn(produit,"\n")]='\0';
+        for(int i=0;i<*tp;i++){
+            if (strncmp((*panier+i)->Nom,produit,50)==0){//cherche le produit dans le panier
+                bool continuerbisbis=1;
+                printf("En combien d'exemplaire voulez vous le retirer?   ");
+                while(continuerbisbis){//permet de gerer les erreurs de saisie de l'utilisateur (!si un nombre a virgule est rentree, il est pour le moment tronque)
+                    continuerbisbis=!(scanf("%d",&quantite));
+                    while(getchar()!='\n');
+                    if (continuerbisbis==1 || quantite<=0){
+                        printf("la saisie est invalide, veuillez rentrer un nombre    ");
+                        continuerbisbis=1;                    }
+                }
+                if (quantite>(*panier)[i].Quantite){//regarde si la quantite a supprimer est superieur a celle presente dans le panier
+                    bool continuer3=1;
+                    char decision;
+                    printf("la quantite dans le panier est de %d. Souhaiter-vous retirer cette quantitee (taper 1) ou abandoner le retrait ( taper 2)",(*panier)[i].Quantite);
+                    while(continuer3){
+                        scanf("%c",&decision);
+                        while(getchar()!='\n');
+                        if (decision=='1'){
+                            quantite=(*panier)[i].Quantite;//met la quantite demande a la quantite maximal disponible
+                            continuer3=0;
+                        }
+                        else if (decision=='2') {
+                            printf("retrait abandonne\n\n");
+                            return;
+                        }
+                        else {
+                            printf("taper 1 pour continuer ou 2 pour abandonner    ");
+
+                        }
+                    }
+                }
+                indices=i;//sauvegarde l'indice du produit dans panier
+                continuer=0;
+                break;
+            }
+        }
+        if (continuer==0){
+            if (quantite==(*panier)[indices].Quantite){//si le produit est a enlever completement du panier
+                (*panier)[indices] = (*panier)[*tp - 1];
+                *tp-=1;
+                if (*tp == 0) {
+                    free(*panier);
+                    *panier = NULL;
+                }
+                else {
+                    Produit* temp = realloc(*panier, *tp * sizeof(Produit));
+                
+                if (temp != NULL) {
+                    *panier = temp;
+                }
+                else{
+                    printf("le retrait a echoue");
+                }}
+            }
+            else {
+                (*panier+indices)->Quantite-=quantite;
+            }
+            printf("article(s) enleve avec succes\n\n");
         }
         else {
             char decision;
@@ -213,10 +310,14 @@ void listcaracteristique(Produit* stock){
     printf("\n\n");
 }
 void validerpanier(Produit* stock,int* tp,Produit** panier){
+    if (*panier==NULL){
+        printf("impossible de valider une commande avec un panier vide");
+        return;
+    }
     int priorite;
-    char adresse[50];
+    char adresse[100];
     bool continuer=1;
-     printf("saisir le niveau de priorite pour la commande ( 1 = eleve, 2 = normal )    ");
+    printf("saisir le niveau de priorite pour la commande ( 1 = eleve, 2 = normal )    ");
     while (continuer){
         scanf("%d",&priorite);
         while(getchar()!='\n');
@@ -227,13 +328,20 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             printf("veuillez saisir 1 ou 2");
         }
     }
-    printf("saisir l'adresse   ");// Est ce que on doit ameliorer la saisie de l'adresse avec par exemple plusieur caté ville rue numéro code postal...?
-    fgets(adresse,50,stdin);
-    adresse[strcspn(adresse,"\n")]='\0';
+    printf("saisir l'adresse   ");
+    bool continuerbis=1;
+    while(continuerbis){// Est ce que on doit ameliorer la saisie de l'adresse avec par exemple plusieur caté ville rue numéro code postal...?
+        fgets(adresse,100,stdin);
+        adresse[strcspn(adresse,"\n")]='\0';
+        if (strlen(adresse) == 0) {
+            printf("L'adresse ne peut pas etre vide.\n");
+        }
+        else{
+            continuerbis=0;
+        }
+    }
     for(int i=0;i<*tp;i++){
-        printf("%d       ",i);
         for(int j=0;j<t;j++){
-            printf("%d  ",j);
             if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)==0){
                 if ((stock+j)->Quantite!=-1){
                     (stock+j)->Quantite=(stock+j)->Quantite-((*panier)+i)->Quantite;
@@ -241,14 +349,69 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             }
         }  
     }
+    ajouterCommande(&commande, adresse, priorite, *panier , (*tp));//faire le id
+    free(*panier);
+    *panier=NULL;
+    *tp=0;
+}
+// Fonction pour créer un nouveau maillon (Commande) avec ses produits
+Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
+    Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
+    if (nouvelle == NULL) {
+        perror("Erreur d'allocation memoire");
+        exit(EXIT_FAILURE);
+    }
+    nouvelle->id = id;
+    strcpy(nouvelle->adresse, adresse);
+    nouvelle->priorite = priorite;
+ /*   nouvelle->nb_produits = nbProduits;*/
+    nouvelle->total = 0.0;
+    nouvelle->next = NULL;
+
+    // Allocation et copie des produits dans la commande
+    if (nbProduits > 0 && listeProduits != NULL) {
+        nouvelle->contenue = (Produit*)malloc(nbProduits * sizeof(Produit));
+        if (nouvelle->contenue == NULL) {
+            perror("Erreur d'allocation memoire pour les produits");
+            exit(EXIT_FAILURE);
+        }
+        for (int i = 0; i < nbProduits; i++) {
+            nouvelle->contenue[i] = listeProduits[i];
+            // On calcule le total automatiquement en fonction du prix et de la quantité
+            nouvelle->total += listeProduits[i].Quantite;
+        }
+    } else {
+        nouvelle->contenue = NULL;
+    }
+
+    return nouvelle;
 }
 
+// Fonction pour ajouter une commande à la fin de la liste
+void ajouterCommande(Commande** tete,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
+    Commande* courant = *tete;
+    int id=0;
+    if (*tete!=NULL){
+        while (courant->next != NULL) {
+            courant = courant->next;
+        }
+        id=(courant->id)+1;
+    }
+    Commande* nouvelle = creerCommande(id,adresse, priorite, listeProduits, nbProduits);
+
+    if (*tete == NULL) {
+        *tete = nouvelle;
+        return;
+    }
+    courant->next = nouvelle;
+}
 void menuprincipalclient(Produit* stock,int tp,Produit* panier){
     char decision;
     bool continuer=true;
+    printf("\n========== MENU CLIENT ==========\n");
     while(continuer){
 
-        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : revenir au menu d'acceuil\nq : fermer le programme ( rien ne sera enregistre )\n");
+        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : revenir au menu d'acceuil\nq : fermer le programme ( votre panier ne sera pas enregistre )\n");
         printf("taper le chiffre associee a l'action que vous souhaitez realiser    ");
         scanf(" %c",&decision);
         while(getchar()!='\n');
@@ -275,8 +438,8 @@ void menuprincipalclient(Produit* stock,int tp,Produit* panier){
                 continuer=false;
                 break;
             case 'q':
+            ///enregistrement des donnée à gérer 
                 exit(0);
-                break;
             default:
                 printf("\naction non proposee\n\n");
         }
