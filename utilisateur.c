@@ -1,9 +1,8 @@
 #include "data.h"
-
 void listecategories(Produit* stock);
 void listeproduit(Produit* stock);
 void listcaracteristique(Produit* stock);
-void menuprincipalclient(Produit* stock,int tp,Produit* panier);
+bool menuprincipalclient(Produit* stock,int tp,Produit* panier);
 void ajouteraupanier(Produit* stock,int* tp,Produit** panier);
 void validerpanier(Produit* stock,int* tp,Produit** panier);
 Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
@@ -373,13 +372,12 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
 Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
     Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
     if (nouvelle == NULL) {
-        printf("Erreur d'allocation memoire");//perror?
+        printf("Erreur d'allocation memoire");
         exit(1);
     }
     nouvelle->id = id;
     strcpy(nouvelle->adresse, adresse);
     nouvelle->priorite = priorite;
- /*   nouvelle->nb_produits = nbProduits;*/
     nouvelle->total = 0.0;
     nouvelle->next = NULL;
 
@@ -393,7 +391,7 @@ Commande* creerCommande(int id,const char* adresse, int priorite, Produit* liste
         for (int i = 0; i < nbProduits; i++) {
             nouvelle->contenue[i] = listeProduits[i];
             // On calcule le total automatiquement en fonction du prix et de la quantité
-            nouvelle->total += listeProduits[i].Quantite;
+            nouvelle->total += listeProduits[i].Prix;
         }
     } else {
         nouvelle->contenue = NULL;
@@ -420,7 +418,7 @@ void ajouterCommande(Commande** tete,const char* adresse, int priorite, Produit*
     }
     courant->next = nouvelle;
 }
-void menuprincipalclient(Produit* stock,int tp,Produit* panier){
+bool menuprincipalclient(Produit* stock,int tp,Produit* panier){
     char decision;
     bool continuer=true;
     printf("\n========== MENU CLIENT ==========\n");
@@ -453,11 +451,9 @@ void menuprincipalclient(Produit* stock,int tp,Produit* panier){
                 retireraupanier(stock,&tp,&panier);
                 break;
             case '8':
-                continuer=false;
-                break;//retourner true
+                return true;
             case 'q':
-            ///enregistrement des donnée à gérer 
-                exit(0);//retourner false
+                return false;
             default:
                 printf("\naction non proposee\n\n");
         }
