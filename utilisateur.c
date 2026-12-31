@@ -226,12 +226,37 @@ void afficherpanier(int tp,Produit* panier){
 void listcaracteristique(){
     int indice;
     char produit[50];
-    printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
-    scanf("%s",produit);
-    for(int i=0;i<nbproduits;i++){
-        if (strncmp((stock+i)->Nom,produit,50)==0){
-            indice=i;
-            break;
+    bool continuer=true;
+    while(continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
+        printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
+        scanf("%s",produit);
+        for(int i=0;i<nbproduits;i++){//on parcourt les stock
+            if (strncmp((stock+i)->Nom,produit,50)==0){//si le produit est trouve dans les stockc
+                indice=i;
+                continuer=false;
+                break;
+            }
+        }
+        if(continuer==true){
+        char decision;
+        bool continuerbis=1;
+        printf("categorie non trouvee, voulez vous reessayer?(o/n)");
+        while (continuerbis){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
+                scanf(" %c",&decision);
+                while(getchar()!='\n');
+                switch (decision){
+                    case 'n':
+                        printf("\naction abandonnee\n\n");
+                        return;
+                    case 'o':
+                        continuer=true;
+                        continuerbis=0;
+                         break;
+                    default :
+                        printf("veuillez repondre par 'o' ou 'n'");
+                }
+
+            }
         }
     }
     printf("\n\n");
