@@ -29,7 +29,7 @@ Hygiene;Savon_Surgras;3.90;68
 Outillage;Cle_A_Molette;14.90;23
 Epicerie;Coffret_De_The;12.90;30
 Informatique;Ecran_24_Pouces;149.50;15
-Randonnee;Lampe_Frontale;22.90;27
+Randonnee;Lampe_Frontale;22.90;15
 Photo_Video;Cadre_Photo_Numerique;79.90;9
 Sante;Thermometre_Digital;10.90;19
 Linge_De_Maison;Serviette_De_Bain;14.90;40

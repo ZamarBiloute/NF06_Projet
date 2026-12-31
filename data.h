@@ -4,13 +4,7 @@
 
 #define MAX_TAILLE 256
 
-#include <stdio.h>
-#include <conio.h>
-#include <windows.h>
-#include <stdlib.h>
-#include <stdbool.h>
-#include <time.h>
-#include <string.h>
+
 
 /*liste des structures du projet*/
 typedef struct{
@@ -34,7 +28,7 @@ typedef struct Commande {               /*pas de contenu de la commande*/
 /*liste des variables globales du projet */
 extern Produit *stock;
 extern unsigned int *Liste_Categorie;
-extern unsigned int nbproduits;
+extern unsigned int nb_produits;
 extern Commande *commande;
 
 #endif

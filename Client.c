@@ -1,10 +1,21 @@
+#include <stdio.h>
+#include <conio.h>
+#include <windows.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <time.h>
+#include <string.h>
+
 #include "data.h"
+#include "stock.h"
+
+Commande *commande = NULL;
+
 void listcaracteristique();
-bool affichage_menu_client(int tp,Produit* panier);
 void ajouteraupanier(int* tp,Produit** panier);
 void validerpanier(int* tp,Produit** panier);
 Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
-void ajouterCommande(Commande** tete, const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
+void ajouter_Commande(Commande** tete, const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
 void retireraupanier(int* tp,Produit** panier);
 void afficherpanier(int tp,Produit* panier);
 
@@ -23,7 +34,7 @@ void ajouteraupanier(int* tp,Produit** panier){
                 break;
             }
         }
-        for(int i=0;i<nbproduits;i++){
+        for( unsigned int i=0;i<nb_produits;i++){
             if (strncmp((stock+i)->Nom,produit,50)==0){//cherche le produit dans la liste des produits
                 if (stock[i].Quantite-quantitedsp==0){//Si le produit n'est plus disponible, l'action est abandonnée et le client revient au menu client
                     printf("Le produit n'est plus disponible\n\n");
@@ -230,7 +241,7 @@ void listcaracteristique(){
     while(continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
         printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
         scanf("%s",produit);
-        for(int i=0;i<nbproduits;i++){//on parcourt les stock
+        for(unsigned int i=0;i<nb_produits;i++){//on parcourt les stock
             if (strncmp((stock+i)->Nom,produit,50)==0){//si le produit est trouve dans les stockc
                 indice=i;
                 continuer=false;
@@ -295,7 +306,7 @@ void validerpanier(int* tp,Produit** panier){
         }
     }
     for(int i=0;i<*tp;i++){//mise a jour des stocks
-        for(int j=0;j<nbproduits;j++){
+        for(unsigned int j=0;j<nb_produits;j++){
             if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)==0){
                 if ((stock+j)->Quantite!=-1){
                     (stock+j)->Quantite=(stock+j)->Quantite-((*panier)+i)->Quantite;
@@ -314,7 +325,7 @@ void validerpanier(int* tp,Produit** panier){
         printf("la validation du panier a echoue");
         return;
     }
-    ajouterCommande(&commande, adresse, priorite, *panier , (*tp));//ajoute la commande au bout de la liste chainee
+    ajouter_Commande(&commande, adresse, priorite, *panier , (*tp));//ajoute la commande au bout de la liste chainee
     free(*panier);//remet le panier et ces caracteristique a zero
     *panier=NULL;
     *tp=0;
@@ -352,7 +363,7 @@ Commande* creerCommande(int id,const char* adresse, int priorite, Produit* liste
 }
 
 // Fonction pour ajouter une commande à la fin de la liste
-void ajouterCommande(Commande** tete,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
+void ajouter_Commande(Commande** tete,const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
     Commande* courant = *tete;
     int id=0;
     if (*tete!=NULL){
@@ -372,19 +383,30 @@ void ajouterCommande(Commande** tete,const char* adresse, int priorite, Produit*
 bool affichage_menu_client(int tp,Produit* panier){
     char decision;
     bool continuer=true;
+    bool succes = true;
+    char categorie[MAX_TAILLE];
+
+    system("cls");
     printf("\n========== MENU CLIENT ==========\n");
     while(continuer){
 
-        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : retirer un article du panier\n8 : revenir au menu d'acceuil ( votre panier sera perdu )\nq : fermer le programme ( votre panier sera perdu )\n");
+        printf("voici les differentes actions que vous pouvez realiser:\n1 : afficher la liste des categories\n2 : afficher la liste des produits d'une certaine categorie\n3 : afficher les details d'un produit\n4 : afficher les details du panier\n5 : saisir un article a ajouter au panier\n6 : valider la commande\n7 : retirer un article du panier\n8 : revenir au menu d'acceuil ( votre panier sera perdu )\nq : Sauvegarder le stock et fermer le programme ( votre panier sera perdu )\n");
         printf("taper le chiffre associee a l'action que vous souhaitez realiser    ");
         scanf(" %c",&decision);
         while(getchar()!='\n');
         switch (decision){
             case '1':
-                //Mettre la fonction de Bilel pour lister les categories
+                if(Afficher_Categories() == false){
+                    printf("Impossible d'afficher les catégories. Une erreur a été rencontré.");
+                }
                 break;
             case '2':
-                //Mettre la fonction de Bilel pour lister les produits dans une categorie
+                printf("\nSaisir le numero ou le nom de la catégorie que vous souhaiter consulter : ");
+                if(fgets(categorie,MAX_TAILLE,stdin)){
+                    if(Afficher_Produits_Categorie(categorie) == false){
+                        fprintf(stderr, "Erreur lors de l'affichage des produits de la catégorie.\n");
+                    };
+                }
                 break;
             case '3':
                 listcaracteristique();
@@ -402,11 +424,17 @@ bool affichage_menu_client(int tp,Produit* panier){
                 retireraupanier(&tp,&panier);
                 break;
             case '8':
-                return true;
+                continuer = false;
+                succes = true;
+                break;
             case 'q':
-                return false;
+                continuer = false;
+                succes = false;
+                break;
             default:
                 printf("\naction non proposee\n\n");
+                break;
         }
     }
+    return succes;
 }

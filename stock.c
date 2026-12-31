@@ -135,7 +135,9 @@ bool Sauvegarder_Stock(void){
             }
         }
     }
-
+    if(succes == true){
+        printf("\nLa sauvegarde du stock réalisé avec succès! \n");
+    }
     /* Point de sortie */
     fclose(fichier);
     return succes;
@@ -225,10 +227,10 @@ bool Afficher_Categories(void){
 
     //Affichage des catégories distinctes si la liste a été correctement remplie
     if( nb_categories > 0){
-        printf("Catégories disponibles :\n");
-        printf("[Cpt]\t[Indice dans le stock]\t[Nom catégorie]\n");
+        printf("\nCatégories disponibles :\n\n");
+        printf("[Cpt]\t[Nom catégorie]\n");
         for(i=0 ; i<nb_categories ; i++){
-            printf("%d\t%d\t%s\n", i+1, Liste_Categorie[i],stock[Liste_Categorie[i]].Categorie);
+            printf("%d\t%s\n", i+1 ,stock[Liste_Categorie[i]].Categorie);
         }
         succes = true;
     }
