@@ -77,7 +77,36 @@ void libererListe(Commande* tete) {
 }
 /*fin du test */
 
-void defiler(Commande *a_supprimer){
+
+
+// Fonction pour créer un nouveau maillon (Commande) avec ses produits
+void enqueue(Commande** tete, const char* adresse, int priorite, Produit *contenue, int id, float total) {
+    Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
+    if (nouvelle == NULL) {
+        printf("Erreur d'allocation memoire");
+        exit(1);
+    }
+    nouvelle->id = id;
+    strcpy(nouvelle->adresse, adresse);
+    nouvelle->priorite = priorite;
+    nouvelle->total = total;
+    nouvelle->next = NULL;
+    nouvelle->contenue = contenue;
+
+    if (*tete == NULL) {
+        *tete = nouvelle;
+        return;
+    }
+
+    Commande* courant = *tete;
+    while (courant->next != NULL) {
+        courant = courant->next;
+    }
+    courant->next = nouvelle;
+}
+
+
+void dequeue(Commande *a_supprimer){
     Commande **courant = &commande;
 
     while (*courant != NULL && *courant != a_supprimer){
@@ -88,32 +117,6 @@ void defiler(Commande *a_supprimer){
         *courant = a_supprimer->next;
         free(a_supprimer);
     }
-}
-
-Commande* choix_de_la_commande(int *nb_de_1){
-    Commande *courant = commande;
-
-    int priorite_necessaire;
-    int nb_prio = commande->priorite;
-
-    if (*nb_de_1 < 2) {
-        priorite_necessaire = 1;
-    }
-    else {
-        priorite_necessaire = 2;
-    }
-
-    while (courant != NULL) {
-
-        if (courant->priorite == priorite_necessaire) {
-            return courant;
-        }
-
-        courant = courant->next;
-    }
-
-    courant = commande;
-    return (courant);
 }
 
 void ecriture_fichier(Commande *List){
@@ -151,13 +154,11 @@ void afficherListe(Commande* tete) {
 
         for (size_t i = 0; courant->contenue[i].Nom[0] != '\0'; i++) {
             printf("  - [%s] %s : %.2f EUR | Quantite: %d\n",
-                    courant->contenue[i].Categorie,
+                courant->contenue[i].Categorie,
                 courant->contenue[i].Nom,
                     courant->contenue[i].Prix,
                        courant->contenue[i].Quantite);
         }
-
-
     printf("\n==================================================\n");
 }
 
@@ -165,14 +166,57 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
     int choix = 0;
     bool continu = true;
 
-    Commande *List = choix_de_la_commande(nb_de_1);
+    Commande *ptr = commande;
 
-    if (List == NULL){
-        printf("\nIl n'y a aucune commande a traiter.\n");
+    Commande *List1 = NULL;
+    Commande *List2 = NULL;
+    Commande *Courant = NULL;
+
+    int priorite_necessaire;
+
+    while (ptr != NULL){
+        if (ptr->priorite == 1){
+            enqueue(&List1, ptr->adresse, ptr->priorite, ptr->contenue, ptr->id, ptr->total);
+        }
+        else if (ptr->priorite == 2){
+            enqueue(&List2, ptr->adresse, ptr->priorite, ptr->contenue, ptr->id, ptr->total);
+        }
+        ptr = ptr->next;
+    }
+
+    if (*nb_de_1 < 2) {
+        priorite_necessaire = 1;
+    }
+    else {
+        priorite_necessaire = 2;
+        nb_de_1 = 0;
+    }
+
+    if (priorite_necessaire == 1){
+        if (List1 != NULL){
+            Courant = List1;
+        }
+        else if (List1 == NULL){
+            Courant = List2;
+            priorite_necessaire = 2;
+        }
+    }
+    else {
+        if (List2 != NULL){
+            Courant = List2;
+        }
+        else if (List2 == NULL){
+            Courant = List1;
+            priorite_necessaire = 1;
+        }
+    }
+
+    if (Courant == NULL){
+        printf("\nil n'y a aucune commande a traiter.\n");
         exit (1);
     }
 
-    printf("\nLa commande a preparer est la commande numero %d, elle est de priorite %d\n", List->id, List->priorite);
+    printf("\nLa commande a preparer est la commande numero %d, elle est de priorite %d\n", Courant->id, Courant->priorite);
 
     while (continu == true){
         printf("\n1: Afficher le contenu de la commande \n");
@@ -183,13 +227,13 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
 
 
         if (choix == 1){
-            afficherListe(List);
+            afficherListe(Courant);
         }
         else if (choix == 2){
             (*total_livraison) += 1;
-            (*chiffre_d_affaire) += List->total;
+            (*chiffre_d_affaire) += Courant->total;
 
-            if (List->priorite == 1) {
+            if (Courant->priorite == 1) {
                 (*nb_de_1)++;
             }
             else {
@@ -200,9 +244,9 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
             printf("Le chiffre d'affaire est : %.2f euros.\n", *chiffre_d_affaire);
             printf("Le nombre total de commandes est : %d \n", *total_livraison);
 
-            ecriture_fichier(List);
+            ecriture_fichier(Courant);
 
-            defiler(List);
+            dequeue(Courant);
             continu = false;
         }
         else if (choix == 3){
@@ -218,7 +262,7 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
 int main(){
 
     int nb_de_1 = 0;
-    int choix;
+    char choix;
     int total_livraison = 0;
     float chiffre_d_affaire = 0;
     bool continuer = true;
@@ -250,12 +294,14 @@ int main(){
         printf("1: Traiter une commande \n");
         printf("2: Nombre total de livraisons effectuees \n");
         printf("3: Chiffre d'affaire total genere \n");
-        printf("4: Quitter \n");
+        printf("4: revenir au menu d'acceuil\n");
+        printf("q : fermer le programme\n");
+
 
         printf("Quel est votre choix d'action : ");
-        scanf("%d", &choix);
+        scanf("%c", &choix);
 
-        if (choix == 1){
+        if (choix == '1'){
             if (commande == NULL){
                 printf("\nIl n'y a pas de commande a traiter\n");
             }
@@ -263,14 +309,17 @@ int main(){
                 traiter(&total_livraison, &chiffre_d_affaire, &nb_de_1);
             }
         }
-        else if (choix == 2){
+        else if (choix == '2'){
             printf("\nLe nombre total de livraisons est: %d.\n", total_livraison);
         }
-        else if (choix == 3){
+        else if (choix == '3'){
             printf("\nLe chiffre d'affaire genere est: %.2f euros. \n", chiffre_d_affaire);
         }
-        else if (choix == 4){
-            continuer = false;
+        else if (choix == '4'){
+            return true;
+        }
+        else if (choix == 'q'){
+            return false;
         }
         else{
             printf("\nVotre choix n'existe pas\n");
