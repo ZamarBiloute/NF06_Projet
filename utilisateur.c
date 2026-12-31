@@ -1,92 +1,18 @@
 #include "data.h"
-void listecategories(Produit* stock);
-void listeproduit(Produit* stock);
-void listcaracteristique(Produit* stock);
-bool menuprincipalclient(Produit* stock,int tp,Produit* panier);
-void ajouteraupanier(Produit* stock,int* tp,Produit** panier);
-void validerpanier(Produit* stock,int* tp,Produit** panier);
+void listcaracteristique();
+bool affichage_menu_client(int tp,Produit* panier);
+void ajouteraupanier(int* tp,Produit** panier);
+void validerpanier(int* tp,Produit** panier);
 Commande* creerCommande(int id,const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
 void ajouterCommande(Commande** tete, const char* adresse, int priorite, Produit* listeProduits, int nbProduits);
-void retireraupanier(Produit* stock,int* tp,Produit** panier);
+void retireraupanier(int* tp,Produit** panier);
 void afficherpanier(int tp,Produit* panier);
-//Juste pour tester je mes un main mais je l'enlèverai.
-unsigned int t = 4;
-Commande *commande = NULL;
-int main(){
-    Produit stock[]={{"fruit","Cerise",1.34,70},{"fruit","Pomme",1.78,50},{"legume","Courge",3,10},{"legume","Courgette",2,-1}};
-    int tp=0;
-    Produit* panier=(Produit*)malloc(0);
-    menuprincipalclient(stock,tp,panier);
-    free(panier);
-    return 0;
-}
 
-void listecategories(Produit* stock){
-    printf("\n\n");
-    int numero=1;   //variable comptant le nombre de catégorie
-    for(int i=0;i<t;i++){   //parcour la liste
-        bool present=0;
-        for(int j=0;j<i;j++){   //regarde si la catégorie n'a pas déjà été dite
-            if (strncmp((stock+i)->Categorie,(stock+j)->Categorie,30)==0){  //regarde si les catégories sont identiques
-                present=1;
-                break;
-            }
-        }
-        if (present==0){
-            printf("categorie numero %d : %s\n",numero,(stock+i)->Categorie);
-            numero++;
-        }
-    }
-    printf("\n\n");
-    }
-
-void listeproduit(Produit* stock){
-    bool continuer=1;
-    while(continuer){
-        char categorie[50];
-        continuer=0;//le produit n'est pas encore trouve
-        printf("\nentrer la categorie dont vous souhaitez voire les article   ");
-        fgets(categorie,50,stdin);
-        categorie[strcspn(categorie, "\n")] = '\0';
-        printf("\n\n");
-        for(int i=0;i<t;i++){
-            if (strncmp((stock+i)->Categorie,categorie,50)==0){
-                printf("%s\n",(stock+i)->Nom);
-                continuer=1;//on indique que le produit est trouve
-            }
-        }
-        if(continuer==1){
-            printf("\n\n");
-            return;
-        }
-        char decision;
-        bool continuerbis=1;
-        printf("categorie non trouvee, voulez vous reessayer?(o/n)");
-        while (continuerbis){
-            scanf(" %c",&decision);
-            while(getchar()!='\n');
-            switch (decision){
-                case 'n':
-                    printf("\naction abandonnee\n\n");
-                    continuerbis=0;
-                    break;
-                case 'o':
-                    continuer=1;
-                    continuerbis=0;
-                     break;
-                default :
-                    printf("veuillez repondre par 'o' ou 'n'");
-            }
-            
-        }
-    }
-}
-
-void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
+void ajouteraupanier(int* tp,Produit** panier){
     char produit[50];
     int quantite,indices,indicep=-1,quantitedsp=0;
     bool continuer=1;
-    while(continuer){
+    while(continuer){//boucle permettant de gerer les saisies invalides de l'utilisateur
         printf("entrer l'article que vous souhaitez ajouter au panier   ");
         fgets(produit,50,stdin);
         produit[strcspn(produit,"\n")]='\0';
@@ -97,7 +23,7 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
                 break;
             }
         }
-        for(int i=0;i<t;i++){
+        for(int i=0;i<nbproduits;i++){
             if (strncmp((stock+i)->Nom,produit,50)==0){//cherche le produit dans la liste des produits
                 if (stock[i].Quantite-quantitedsp==0){//Si le produit n'est plus disponible, l'action est abandonnée et le client revient au menu client
                     printf("Le produit n'est plus disponible\n\n");
@@ -138,7 +64,7 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
                 break;
             }
         }
-        if (continuer==0){
+        if (continuer==0){//si le produit a ete trouve dans le stock
             if (indicep==-1){//si le produit n'était pas dans le panier
                 Produit* temp = realloc(*panier, sizeof(Produit)*(*tp+1));//agrandit le panier
                 if (temp != NULL){//initialise le produit dans le panier a zero si l'aggrandissement a fonctionne
@@ -159,11 +85,11 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
             (*panier)[indicep].Quantite += quantite;
             printf("article ajouter avec succes\n\n");
         }
-        else {
+        else {//sinon, si le produit n'a pas ete trouve dans le stock
             char decision;
             bool continuerbis=1;
             printf("produit non trouvee, voulez vous reessayer?(o/n)");
-            while (continuerbis){
+            while (continuerbis){//boucle prermettant de gerer les erreurs de saisie de l'utilisateur
                 scanf(" %c",&decision);
                 while(getchar()!='\n');
                 switch (decision){
@@ -183,7 +109,7 @@ void ajouteraupanier(Produit* stock,int* tp,Produit** panier){
         }
     }
 }
-void retireraupanier(Produit* stock,int* tp,Produit** panier){
+void retireraupanier(int* tp,Produit** panier){
     if (*tp==0){
         printf("\nIl est impossible d'enlever des articles a un panier vide\n\n");
         return;
@@ -193,7 +119,7 @@ void retireraupanier(Produit* stock,int* tp,Produit** panier){
     char produit[50];
     int quantite,indices;
     bool continuer=1;
-    while(continuer){
+    while(continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
         printf("entrer l'article que vous souhaitez retirer du panier   ");
         fgets(produit,50,stdin);
         produit[strcspn(produit,"\n")]='\0';
@@ -234,16 +160,16 @@ void retireraupanier(Produit* stock,int* tp,Produit** panier){
                 break;
             }
         }
-        if (continuer==0){
+        if (continuer==0){//si le produit a ete trouve dans le panier
             if (quantite==(*panier)[indices].Quantite){//si le produit est a enlever completement du panier
                 (*panier)[indices] = (*panier)[*tp - 1];
                 *tp-=1;
-                if (*tp == 0) {
+                if (*tp == 0) {//si le panier ne comportait qu'un seul element
                     free(*panier);
                     *panier = NULL;
                 }
                 else {
-                    Produit* temp = realloc(*panier, *tp * sizeof(Produit));
+                    Produit* temp = realloc(*panier, *tp * sizeof(Produit));//modifie la taille du panier
                 
                 if (temp != NULL) {
                     *panier = temp;
@@ -252,16 +178,16 @@ void retireraupanier(Produit* stock,int* tp,Produit** panier){
                     printf("le retrait a echoue");
                 }}
             }
-            else {
+            else {//sinon, si le produit n'est que enleve partiellement du panier
                 (*panier+indices)->Quantite-=quantite;
             }
             printf("article(s) enleve avec succes\n\n");
         }
-        else {
+        else {//sinon, si le produit n'a pas ete trouve dans le panier
             char decision;
             bool continuerbis=1;
             printf("produit non trouvee, voulez vous reessayer?(o/n)");
-            while (continuerbis){
+            while (continuerbis){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
                 scanf(" %c",&decision);
                 while(getchar()!='\n');
                 switch (decision){
@@ -297,12 +223,12 @@ void afficherpanier(int tp,Produit* panier){
     printf("\n\n");
 }
 
-void listcaracteristique(Produit* stock){
+void listcaracteristique(){
     int indice;
     char produit[50];
     printf("entrer le produit dont vous souhaitez voire les caracteristiques   ");
     scanf("%s",produit);
-    for(int i=0;i<t;i++){
+    for(int i=0;i<nbproduits;i++){
         if (strncmp((stock+i)->Nom,produit,50)==0){
             indice=i;
             break;
@@ -312,7 +238,7 @@ void listcaracteristique(Produit* stock){
     printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].Nom,stock[indice].Categorie,stock[indice].Prix,stock[indice].Quantite);
     printf("\n\n");
 }
-void validerpanier(Produit* stock,int* tp,Produit** panier){
+void validerpanier(int* tp,Produit** panier){
     if (*tp==0){
         printf("\nimpossible de valider une commande avec un panier vide\n\n");
         return;
@@ -321,7 +247,7 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
     char adresse[100];
     bool continuer=1;
     printf("saisir le niveau de priorite pour la commande ( 1 = eleve, 2 = normal )    ");
-    while (continuer){
+    while (continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
         scanf("%d",&priorite);
         while(getchar()!='\n');
         if (priorite==1 || priorite==2){
@@ -333,7 +259,7 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
     }
     printf("saisir l'adresse   ");
     bool continuerbis=1;
-    while(continuerbis){// Est ce que on doit ameliorer la saisie de l'adresse avec par exemple plusieur caté ville rue numéro code postal...?
+    while(continuerbis){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
         fgets(adresse,100,stdin);
         adresse[strcspn(adresse,"\n")]='\0';
         if (strlen(adresse) == 0) {
@@ -343,8 +269,8 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             continuerbis=0;
         }
     }
-    for(int i=0;i<*tp;i++){
-        for(int j=0;j<t;j++){
+    for(int i=0;i<*tp;i++){//mise a jour des stocks
+        for(int j=0;j<nbproduits;j++){
             if(strncmp((stock+j)->Nom,((*panier)+i)->Nom,50)==0){
                 if ((stock+j)->Quantite!=-1){
                     (stock+j)->Quantite=(stock+j)->Quantite-((*panier)+i)->Quantite;
@@ -352,7 +278,7 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
             }
         }  
     }
-    Produit* temp = realloc(*panier, sizeof(Produit)*(*tp+1));//agrandit le panier afin de mettre une fin permettant de signaler la fin du panier 
+    Produit* temp = realloc(*panier, sizeof(Produit)*(*tp+1));//agrandit le panier afin de mettre un dernier porduit de nom '\0' permettant de signaler la fin du panier 
     if (temp != NULL){
         *panier = temp;
         *tp=*tp+1;
@@ -363,8 +289,8 @@ void validerpanier(Produit* stock,int* tp,Produit** panier){
         printf("la validation du panier a echoue");
         return;
     }
-    ajouterCommande(&commande, adresse, priorite, *panier , (*tp));//faire le id
-    free(*panier);
+    ajouterCommande(&commande, adresse, priorite, *panier , (*tp));//ajoute la commande au bout de la liste chainee
+    free(*panier);//remet le panier et ces caracteristique a zero
     *panier=NULL;
     *tp=0;
 }
@@ -418,7 +344,7 @@ void ajouterCommande(Commande** tete,const char* adresse, int priorite, Produit*
     }
     courant->next = nouvelle;
 }
-bool menuprincipalclient(Produit* stock,int tp,Produit* panier){
+bool affichage_menu_client(int tp,Produit* panier){
     char decision;
     bool continuer=true;
     printf("\n========== MENU CLIENT ==========\n");
@@ -430,25 +356,25 @@ bool menuprincipalclient(Produit* stock,int tp,Produit* panier){
         while(getchar()!='\n');
         switch (decision){
             case '1':
-                listecategories(stock);
+                //Mettre la fonction de Bilel pour lister les categories
                 break;
             case '2':
-                listeproduit(stock);
+                //Mettre la fonction de Bilel pour lister les produits dans une categorie
                 break;
             case '3':
-                listcaracteristique(stock);
+                listcaracteristique();
                 break;
             case '4':
                 afficherpanier(tp,panier);
                 break;
             case '5':
-                ajouteraupanier(stock,&tp,&panier);
+                ajouteraupanier(&tp,&panier);
                 break;
             case '6':
-                validerpanier(stock,&tp,&panier);
+                validerpanier(&tp,&panier);
                 break;
             case '7':
-                retireraupanier(stock,&tp,&panier);
+                retireraupanier(&tp,&panier);
                 break;
             case '8':
                 return true;
