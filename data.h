@@ -13,3 +13,4 @@ typedef struct{
 
 /*liste des variables globales du projet */
 extern Produit *stock;
+extern unsigned int nb_produits;
