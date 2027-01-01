@@ -1,4 +1,4 @@
-Jardinage;Plante_Grasse;8.90;28
+Jardinage;Plante_Grasse;8.90;23
 Textile;T-Shirt_Coton;15.00;75
 Audio;Casque_Bluetooth;59.90;16
 Outillage;Cle_A_Molette;14.90;23
@@ -37,5 +37,5 @@ Sport;Corde_A_Sauter;9.90;45
 Decoration;Lampe_De_Bureau;34.90;24
 Informatique;Souris_Ergonomique;29.90;35
 Livre;Bande_Dessinee;16.20;0
-Textile;Jean_Denim;49.90;40
+Textile;Jean_Denim;49.90;30
 Camping;Sac_De_Couchage;49.90;12

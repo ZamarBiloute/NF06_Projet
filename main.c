@@ -15,7 +15,7 @@ int main() {
     /* Variable locales */
     unsigned char choix = 0;
     bool continuer = true;
-    Produit* panier=(Produit*)malloc(0);
+    Produit* panier = NULL;
     int tp=0;
 
     /* Point d'entrée */
