@@ -28,7 +28,7 @@ void enqueue(Commande** tete, const char* adresse, int priorite, Produit *conten
 }
 
 
-void dequeue(Commande *a_supprimer){
+void enlever_de_la_liste_commande(Commande *a_supprimer){
     Commande **courant = &commande;
 
     while (*courant != NULL && *courant != a_supprimer){
@@ -39,6 +39,18 @@ void dequeue(Commande *a_supprimer){
         *courant = a_supprimer->next;
         free(a_supprimer);
     }
+}
+
+void dequeue(Commande **List){
+    if (*List = NULL){
+        return;
+    }
+
+    Commande *a_supprimer = *List;
+
+    *List = (*List)->next;
+    enlever_de_la_liste_commande(a_supprimer);
+    free(a_supprimer);
 }
 
 void ecriture_fichier(Commande *List){
