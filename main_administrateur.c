@@ -1,84 +1,6 @@
 #include "data.h"
 Commande *commande = NULL;
 
-/*debut du test*/
-// Fonction utilitaire pour créer facilement un Produit
-Produit creerProduit(const char* cat, const char* nom, float prix, int qte) {
-    Produit p;
-    strcpy(p.Categorie, cat);
-    strcpy(p.Nom, nom);
-    p.Prix = prix;
-    p.Quantite = qte;
-    return p;
-}
-
-// Fonction pour créer un nouveau maillon (Commande) avec ses produits
-Commande* creerCommande(int id, const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
-    Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
-    if (nouvelle == NULL) {
-        perror("Erreur d'allocation memoire");
-        exit(EXIT_FAILURE);
-    }
-    nouvelle->id = id;
-    strcpy(nouvelle->adresse, adresse);
-    nouvelle->priorite = priorite;
- /*   nouvelle->nb_produits = nbProduits;*/
-    nouvelle->total = 0.0;
-    nouvelle->next = NULL;
-
-    // Allocation et copie des produits dans la commande
-    if (nbProduits > 0 && listeProduits != NULL) {
-        nouvelle->contenue = (Produit*)malloc(nbProduits * sizeof(Produit));
-        if (nouvelle->contenue == NULL) {
-            perror("Erreur d'allocation memoire pour les produits");
-            exit(EXIT_FAILURE);
-        }
-        for (int i = 0; i < nbProduits; i++) {
-            nouvelle->contenue[i] = listeProduits[i];
-            // On calcule le total automatiquement en fonction du prix et de la quantité
-            nouvelle->total += listeProduits[i].Prix * listeProduits[i].Quantite;
-        }
-    } else {
-        nouvelle->contenue = NULL;
-    }
-
-    return nouvelle;
-}
-
-// Fonction pour ajouter une commande à la fin de la liste
-void ajouterCommande(Commande** tete, int id, const char* adresse, int priorite, Produit* listeProduits, int nbProduits) {
-    Commande* nouvelle = creerCommande(id, adresse, priorite, listeProduits, nbProduits);
-
-    if (*tete == NULL) {
-        *tete = nouvelle;
-        return;
-    }
-
-    Commande* courant = *tete;
-    while (courant->next != NULL) {
-        courant = courant->next;
-    }
-    courant->next = nouvelle;
-}
-
-// Fonction pour libérer toute la mémoire (produits + commandes)
-void libererListe(Commande* tete) {
-    Commande* courant = tete;
-    while (courant != NULL) {
-        Commande* temp = courant;
-        courant = courant->next;
-
-        // IMPORTANT : libérer le tableau de produits avant de libérer la commande !
-        if (temp->contenue != NULL) {
-            free(temp->contenue);
-        }
-        free(temp);
-    }
-}
-/*fin du test */
-
-
-
 // Fonction pour créer un nouveau maillon (Commande) avec ses produits
 void enqueue(Commande** tete, const char* adresse, int priorite, Produit *contenue, int id, float total) {
     Commande* nouvelle = (Commande*)malloc(sizeof(Commande));
@@ -267,28 +189,6 @@ int main(){
     float chiffre_d_affaire = 0;
     bool continuer = true;
 
-    // --- Préparation des produits pour la commande 1 ---
-    Produit prodCmd1[2];
-    prodCmd1[0] = creerProduit("Alimentation", "Pizza Reine", 12.50, 2);
-    prodCmd1[1] = creerProduit("Boisson", "Coca-Cola 1.5L", 3.00, 1);
-    ajouterCommande(&commande, 1, "10 rue de Paris", 1, prodCmd1, 2);
-
-    // --- Préparation des produits pour la commande 2 ---
-    Produit prodCmd2[3];
-    prodCmd2[0] = creerProduit("Informatique", "Souris sans fil", 25.00, 1);
-    prodCmd2[1] = creerProduit("Informatique", "Clavier mecanique", 80.00, 1);
-    prodCmd2[2] = creerProduit("Accessoire", "Tapis de souris", 15.00, 1);
-    ajouterCommande(&commande, 2, "22 avenue Victor Hugo", 1, prodCmd2, 3);
-
-    // --- Préparation des produits pour la commande 3 ---
-    Produit prodCmd3[1];
-    prodCmd3[0] = creerProduit("Livre", "Le Petit Prince", 19.90, 1);
-    ajouterCommande(&commande, 3, "5 rue des Lilas", 2, prodCmd3, 1);
-
-    // Vérification de l'affichage
-    printf("--- Liste des commandes de test ---\n");
-    afficherListe(commande);
-
     while (continuer == true){
         printf("\n========== MENU ADMINISTRATEUR ==========\n");
         printf("1: Traiter une commande \n");
@@ -300,7 +200,7 @@ int main(){
 
         printf("Quel est votre choix d'action : ");
         scanf("%c", &choix);
-
+        while(getchar()!='\n');
         if (choix == '1'){
             if (commande == NULL){
                 printf("\nIl n'y a pas de commande a traiter\n");
