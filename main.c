@@ -15,8 +15,6 @@ int main() {
     /* Variable locales */
     unsigned char choix = 0;
     bool continuer = true;
-    Produit* panier = NULL;
-    int tp=0;
 
     /* Point d'entrée */
     // Permet de définir l'encodage de la console en UTF-8 pour afficher correctement les caractères spéciaux telle que les accents.
@@ -41,7 +39,7 @@ int main() {
         choix = getch();
         switch(choix){
             case '1':
-                if (affichage_menu_client( tp, panier ) == false){
+                if (affichage_menu_client() == false){
                     if(Sauvegarder_Stock() == false){
                         fprintf(stderr, "Erreur lors de la sauvegarde du stock.\n");
                     }

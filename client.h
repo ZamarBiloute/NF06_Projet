@@ -3,6 +3,6 @@
 
 #include "data.h"
 
-bool affichage_menu_client(int tp,Produit* panier);
+bool affichage_menu_client( void );
 
 #endif

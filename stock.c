@@ -6,6 +6,7 @@
 #include "stock.h"
 #include "const.h"
 #include "data.h"
+#include "utils.h"
 
 unsigned int * Liste_Categorie = NULL; 
 Produit * stock = NULL;
@@ -13,7 +14,6 @@ unsigned int nb_produits = 0;
 unsigned int nb_categories = 0;
 
 bool Creer_Liste_Categorie();
-char *to_lower(char *s);
 
 /*
     
@@ -343,24 +343,4 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
 
     /* Point de sortie */
     return succes;
-}
-
-    /*
- * Fonction : to_lower
- * ------------------------
- * Convertit une chaine de caractère en minuscule
- *
- * Paramètre : Chaine de caractère 
- * 
- * Retourne : la chaine converti
- */
-char *to_lower(char *s) {
-    if (s == NULL) {
-        return NULL;
-    }
-    // Conversion en minuscule de chaque caractère
-    for (size_t i = 0; s[i] != '\0' ; i++) {
-        s[i] = (char)tolower((unsigned char)s[i]);
-    }
-    return s;
 }
