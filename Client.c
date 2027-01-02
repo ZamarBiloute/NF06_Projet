@@ -204,7 +204,7 @@ void retireraupanier(){
             }
             else {//sinon, si le produit n'est que enleve partiellement du panier
                 panier[indices].Quantite-=quantite;
-                panier[indices].Prix-=quantite * stock[indices].Prix;;
+                panier[indices].Prix-=quantite * stock[indices].Prix;
             }
             printf("article(s) enleve avec succes\n\n");
         }
