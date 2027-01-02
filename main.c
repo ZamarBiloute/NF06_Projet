@@ -9,6 +9,7 @@
 #include "const.h"
 #include "data.h"
 #include "client.h"
+#include "admin.h"
 
 int main() {
     
@@ -48,7 +49,13 @@ int main() {
                 }
                 break;
             case '2':
-                printf("\nPas fini mais voici le mode administrateur. \n");
+                if (affichage_menu_admin() == false){
+                    if(Sauvegarder_Stock() == false){
+                        fprintf(stderr, "Erreur lors de la sauvegarde du stock.\n");
+                    }
+                    printf("\nFin de la simulation. \n");
+                    continuer = false;
+                }
                 break;
             case '3':
             if(Sauvegarder_Stock() == false){
