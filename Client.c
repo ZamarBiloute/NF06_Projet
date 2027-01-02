@@ -14,7 +14,7 @@
 Produit* panier = NULL;
 int tp=0;
 
-void listcaracteristique();
+
 void ajouteraupanier();
 void validerpanier();
 
@@ -244,52 +244,6 @@ void afficherpanier(){
         total+=panier[i].Prix;
     }
     printf("total a payer : %.2f",total);
-    printf("\n\n");
-}
-
-void listcaracteristique(){
-    int indice;
-    char produit[MAX_TAILLE];
-    char produit_stock[MAX_TAILLE];
-
-    bool continuer=true;
-    while(continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
-        printf("entrer le produit dont vous souhaitez voire les caracteristiques :");
-        scanf("%s",produit);
-        to_lower(produit);
-        for(unsigned int i=0;i<nb_produits;i++){//on parcourt les stock
-            strcpy(produit_stock, (stock+i)->Nom);
-            to_lower(produit_stock);
-            if (strncmp(produit_stock, produit, MAX_TAILLE)==0){//si le produit est trouve dans les stockc
-                indice=i;
-                continuer=false;
-                break;
-            }
-        }
-        if(continuer==true){
-        char decision;
-        bool continuerbis=1;
-        printf("categorie non trouvee, voulez vous reessayer?(o/n)");
-        while (continuerbis){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
-                scanf(" %c",&decision);
-                while(getchar()!='\n');
-                switch (decision){
-                    case 'n':
-                        printf("\naction abandonnee\n\n");
-                        return;
-                    case 'o':
-                        continuer=true;
-                        continuerbis=0;
-                         break;
-                    default :
-                        printf("veuillez repondre par 'o' ou 'n'");
-                }
-
-            }
-        }
-    }
-    printf("\n\n");
-    printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].Nom,stock[indice].Categorie,stock[indice].Prix,stock[indice].Quantite);
     printf("\n\n");
 }
 

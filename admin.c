@@ -32,7 +32,6 @@ void enqueue(Commande** tete, const char* adresse, int priorite, Produit *conten
     courant->next = nouvelle;
 }
 
-
 void enlever_de_la_liste_commande(Commande *a_supprimer){
     Commande **courant = &commande;
 
@@ -198,7 +197,7 @@ void traiter(int *total_livraison, float *chiffre_d_affaire, int *nb_de_1){ // p
     }
 }
 
-int affichage_menu_admin(void){
+bool affichage_menu_admin(void){
 
     int nb_de_1 = 0;
     char choix;
@@ -242,5 +241,5 @@ int affichage_menu_admin(void){
             printf("\nVotre choix n'existe pas\n");
         }
     }
-    return (0);
+    return true;
 }

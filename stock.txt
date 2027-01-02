@@ -1,11 +1,11 @@
-Jardinage;Plante_Grasse;8.90;5
-Textile;T-Shirt_Coton;15.00;74
+Jardinage;Plante_Grasse;8.90;3
+Textile;T-Shirt_Coton;15.00;72
 Audio;Casque_Bluetooth;59.90;15
 Outillage;Cle_A_Molette;14.90;21
 Informatique;Clavier_Mecanique;65.00;0
-Animalerie;Sac_De_Croquettes;24.90;34
+Animalerie;Sac_De_Croquettes;24.90;29
 Cuisine;Bac_A_Glacons;5.50;-1
-Papeterie;Trousse_Ecolier;9.90;44
+Papeterie;Trousse_Ecolier;9.90;34
 Camping;Tente_Deux_Places;89.90;7
 Sport;Ballon_Football;19.90;32
 Hygiene;Brosse_A_Dents_Souple;2.90;80

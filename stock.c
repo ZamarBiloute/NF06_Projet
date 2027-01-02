@@ -253,7 +253,7 @@ bool Afficher_Categories(void){
  *   - Vrai si la liste des produits de la catégories sont bien affichés.
  *   - Faux si une erreur se produit.
  */
-bool Afficher_Produits_Categorie(char categorie_choisie[]){
+bool Afficher_Produits_Categorie(char * categorie_choisie){
     
     /* Variable locales */
     bool succes = true;
@@ -343,4 +343,59 @@ bool Afficher_Produits_Categorie(char categorie_choisie[]){
 
     /* Point de sortie */
     return succes;
+}
+
+/*
+ * Fonction : listcaracteristique
+ * ------------------------
+ * Afficher les caracteristiques d'un produit dont le nom aura été saisie par l'utilisateur.
+ *
+ * Paramètre : Aucun.
+ * 
+ * Retourne : Aucun
+ */
+void listcaracteristique(){
+    int indice;
+    char produit[MAX_TAILLE];
+    char produit_stock[MAX_TAILLE];
+
+    bool continuer=true;
+    while(continuer){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
+        printf("entrer le produit dont vous souhaitez voire les caracteristiques :");
+        scanf("%s",produit);
+        to_lower(produit);
+        for(unsigned int i=0;i<nb_produits;i++){//on parcourt les stock
+            strcpy(produit_stock, (stock+i)->Nom);
+            to_lower(produit_stock);
+            if (strncmp(produit_stock, produit, MAX_TAILLE)==0){//si le produit est trouve dans les stockc
+                indice=i;
+                continuer=false;
+                break;
+            }
+        }
+        if(continuer==true){
+        char decision;
+        bool continuerbis=1;
+        printf("categorie non trouvee, voulez vous reessayer?(o/n)");
+        while (continuerbis){//boucle permettant de gerer les erreurs de saisie de l'utilisateur
+                scanf(" %c",&decision);
+                while(getchar()!='\n');
+                switch (decision){
+                    case 'n':
+                        printf("\naction abandonnee\n\n");
+                        return;
+                    case 'o':
+                        continuer=true;
+                        continuerbis=0;
+                         break;
+                    default :
+                        printf("veuillez repondre par 'o' ou 'n'");
+                }
+
+            }
+        }
+    }
+    printf("\n\n");
+    printf("nom : %s\ncategorie : %s\nprix : %.2f euros\nquantite disponible : %d", stock[indice].Nom,stock[indice].Categorie,stock[indice].Prix,stock[indice].Quantite);
+    printf("\n\n");
 }
